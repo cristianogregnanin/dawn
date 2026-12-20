@@ -1,0 +1,43 @@
+{%- liquid
+  assign italian = false
+  if request.locale.iso_code == 'it'
+    assign italian = true
+  endif
+-%}
+{%- capture activity_intro -%}
+  {%- case product.handle -%}
+    {%- when 'sentiero-dei-contrabbandieri' -%}
+      {%- if italian -%}
+        Percorri il Sentiero dei Contrabbandieri sopra il Lago di Garda con una guida alpina, partendo da Pregasina. Calcola 3–4 ore. Il percorso è esposto e comprende un breve passaggio impegnativo: servono passo sicuro e dimestichezza con l’esposizione.
+      {%- else -%}
+        Follow the Smugglers’ Trail above Lake Garda with a mountain guide, starting in Pregasina. Allow 3–4 hours. The route is exposed and includes a short challenging section: you should be sure-footed and comfortable with heights.
+      {%- endif -%}
+    {%- when 'multipitch-in-dolomiti-livello-facile' -%}
+      {%- if italian -%}
+        Una giornata di arrampicata su una via di più tiri nelle Dolomiti con una guida alpina. Indica nella richiesta la tua esperienza e se siete uno o due partecipanti, così possiamo valutare la via e il punto di ritrovo.
+      {%- else -%}
+        Spend a day on a multi-pitch climb in the Dolomites with a mountain guide. Tell us about your climbing experience and whether there are one or two of you so we can suggest a route and meeting point.
+      {%- endif -%}
+    {%- when 'el-cor-di-san-lucano' -%}
+      {%- if italian -%}
+        Salita guidata al Cor di San Lucano da Pian di Canale d’Agordo. Prevedi 8–10 ore e circa 1.350 metri di dislivello su terreno ripido e spesso esposto. È un’uscita per escursionisti molto allenati e con passo sicuro.
+      {%- else -%}
+        A guided ascent of El Cor di San Lucano from Pian near Canale d’Agordo. Allow 8–10 hours and about 1,350 metres of ascent on steep, often exposed terrain. The route calls for strong endurance and sure footing.
+      {%- endif -%}
+    {%- when 'corso-base-di-scialpinismo' -%}
+      {%- if italian -%}
+        Corso base di scialpinismo nelle Dolomiti con guida alpina. Consulta il programma e le giornate di ciascuna edizione, poi indica nella richiesta l’edizione che ti interessa e la tua esperienza sugli sci.
+      {%- else -%}
+        An introductory ski touring course in the Dolomites with a mountain guide. Check the programme and dates for each edition, then tell us which edition you are interested in and describe your skiing experience.
+      {%- endif -%}
+    {%- when 'salita-di-un-vajo-facile-piccole-dolomiti' -%}
+      {%- if italian -%}
+        Salita guidata di un vajo su neve e ghiaccio nelle Piccole Dolomiti, con ritrovo a Recoaro Terme. Prevedi 5–7 ore e circa 800 metri di dislivello. Pur essendo tecnicamente accessibile, la salita richiede buon allenamento.
+      {%- else -%}
+        Climb a snow and ice gully in the Little Dolomites with a mountain guide, meeting in Recoaro Terme. Allow 5–7 hours and around 800 metres of ascent. The route is technically accessible and still requires good fitness.
+      {%- endif -%}
+  {%- endcase -%}
+{%- endcapture -%}
+{%- if activity_intro != blank -%}
+  <p class="product__text" data-guided-activity-intro>{{ activity_intro | strip }}</p>
+{%- endif -%}

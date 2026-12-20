@@ -31,7 +31,7 @@
     -%}
     {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
       {%- if form.posted_successfully? -%}
-        <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
+        <h2 class="form-status form-status-list form__message" data-guide-contact-success tabindex="-1" autofocus>
           {{- 'icon-success.svg' | inline_asset_content -}}
           {{ 'templates.contact.form.post_success' | t }}
         </h2>
@@ -126,11 +126,7 @@
           {% if product.metafields.custom.activity_duration_days.type == 'number_integer' %}
             {% assign course_duration = product.metafields.custom.activity_duration_days.value %}
           {% endif %}
-          <div class="field">
-            <select name="contact[data-evento]" id="my-next_dates" class="field__input" style="padding-top: 0.8rem;">
-              <option value="" disabled selected hidden>
-                {% if is_course %}{{ 'my.corso.choose' | t }}{% else %}{{ 'my.choose_date' | t }}{% endif %}
-              </option>
+          {%- capture legacy_date_options -%}
               {% assign course_counter = 1 %}
               {% for day in next_dates %}
                 {% assign day_on = day.start_time.normal | date: '%Y-%m-%d' %}
@@ -146,12 +142,19 @@
                   {% endif %}
                 {% endif %}
               {% endfor %}
+          {%- endcapture -%}
+          {%- if legacy_date_options != blank -%}
+          <div class="field">
+            <select name="contact[data-evento]" id="my-next_dates" class="field__input" style="padding-top: 0.8rem;">
+              <option value="" disabled selected hidden>
+                {% if is_course %}{{ 'my.corso.choose' | t }}{% else %}{{ 'my.choose_date' | t }}{% endif %}
+              </option>
+              {{ legacy_date_options }}
             </select>
           </div>
+          {%- endif -%}
         {% else %}
-          <div class="field">
-            <select name="contact[edition]" id="my-next_dates" class="field__input" style="padding-top: 0.8rem;">
-              <option value="" disabled selected hidden>{{ 'my.choose_edition' | t }}</option>
+          {%- capture edition_options -%}
               {% assign current_edition_id = blank %}
               {% assign edition_dates = '' %}
               {% assign edition_title = '' %}
@@ -201,14 +204,21 @@
               {% if current_edition_id != blank and edition_bookable %}
                 <option value="{{ current_edition_id }} — {{ edition_dates | escape }}">{{ edition_title | escape }} — {{ edition_dates }}</option>
               {% endif %}
+          {%- endcapture -%}
+          {%- if edition_options != blank -%}
+          <div class="field">
+            <select name="contact[edition]" id="my-next_dates" class="field__input" style="padding-top: 0.8rem;">
+              <option value="" disabled selected hidden>{{ 'my.choose_edition' | t }}</option>
+              {{ edition_options }}
             </select>
           </div>
+          {%- endif -%}
         {% endif %}
       {% endif %}
 
       {%- if product.title -%}
         <div class="field">
-          <input type="text" id="ContactForm-product" class="field__input" name="contact[{{product.title}}]" value="{{ product.title }}" readonly style="padding-bottom: 15px;padding-top: 15px;">
+          <input type="text" id="ContactForm-product" class="field__input" name="contact[{{ product.title | escape }}]" value="{{ product.title | escape }}" readonly style="padding-bottom: 15px;padding-top: 15px;">
        </div>
       {%- endif -%}
 

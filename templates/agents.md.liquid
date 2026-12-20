@@ -1,0 +1,38 @@
+# {{ agents.store_name }}
+
+La Guida Alpina offre accompagnamento con guida alpina, ferrate, arrampicata, scialpinismo e corsi. Le attività si svolgono nelle Dolomiti, sul Lago di Garda e nelle altre zone indicate nelle singole schede.
+
+La Guida Alpina offers guided mountain activities, via ferratas, climbing, ski touring and courses. Refer to each activity page for its location, requirements, dates and terms.
+
+## Richieste e conferma / Enquiries and confirmation
+
+Dalla scheda dell’attività, usa «Richiedi informazioni» per chiedere una data o indicare l’edizione che ti interessa. La guida conferma disponibilità e condizioni. Un prezzo o uno stato «InStock» nel catalogo non conferma un posto per una data specifica.
+
+Use the enquiry button on the activity page to request a date or ask about a scheduled edition. The guide confirms availability and terms. A catalogue price or an in-stock flag does not confirm a place on a specific date.
+
+## Attività / Activities
+
+- [Corsi / Courses]({{ agents.store_url }}/collections/corsi)
+- [Ferrate / Via ferratas]({{ agents.store_url }}/collections/ferrate)
+- [Arrampicata / Climbing]({{ agents.store_url }}/collections/arrampicata-classica-in-montagna)
+- [Scialpinismo / Ski touring]({{ agents.store_url }}/collections/sci-alpinismo)
+- [Prossime uscite / Upcoming activities]({{ agents.store_url }}/collections/prossime_uscite)
+- [English storefront]({{ agents.store_url }}/en)
+
+## Discovery and integrations
+
+- Sitemap: {{ agents.sitemap_url }}
+- UCP discovery: `GET {{ agents.ucp_discovery_url }}`
+- MCP endpoint: `POST {{ agents.mcp_endpoint_url }}`
+{% for version in agents.ucp_versions -%}
+- Supported UCP version: {{ version }}
+{% endfor -%}
+- Catalogue currency: {{ agents.currency }}
+
+Use the store’s advertised capabilities. Identify agent traffic in accordance with [Shopify Web Bot Auth](https://shopify.dev/docs/api/storefront#identifying-bots-with-web-bot-auth) and respect rate limits. Obtain the user’s authorization before sending an enquiry.
+
+## Policies
+
+- [Privacy]({{ agents.store_url }}/policies/privacy-policy)
+- [Terms]({{ agents.store_url }}/policies/terms-of-service)
+- [Refund policy]({{ agents.store_url }}/policies/refund-policy)

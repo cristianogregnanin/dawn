@@ -320,9 +320,10 @@
       }
     </script>
     <script src="https://shopoe.net/app.js" defer="defer"></script>
-</head>
+    <script src="{{ 'contact-analytics.js' | asset_url }}" defer="defer"></script>
+  </head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}" data-contact-page-type="{{ request.page_type | escape }}"{% if product %} data-contact-product="{{ product.handle | escape }}"{% endif %}>
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>

@@ -86,7 +86,32 @@
           >
             {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
-            {%- for block in section.blocks -%}
+            {%- liquid
+              assign product_blocks = section.blocks
+              assign unified_activity = false
+              assign calendar_block = section.blocks | where: 'type', 'collapsible_tab_events' | first
+              assign contact_block = section.blocks | where: 'type', 'my-button' | first
+              if product.template_suffix == 'attivita_di_un_giorno' and calendar_block and contact_block.settings.my_button_link == '#MyContactForm'
+                assign unified_activity = true
+                assign ordered_types = 'title,variant_picker,price,collapsible_tab_events,my-button' | split: ','
+                assign product_blocks = section.blocks | where: 'type', 'title'
+                for block_type in ordered_types offset: 1
+                  assign matching_blocks = section.blocks | where: 'type', block_type
+                  assign product_blocks = product_blocks | concat: matching_blocks
+                endfor
+                for remaining_block in section.blocks
+                  unless ordered_types contains remaining_block.type
+                    assign matching_blocks = section.blocks | where: 'id', remaining_block.id
+                    assign product_blocks = product_blocks | concat: matching_blocks
+                  endunless
+                endfor
+              endif
+            -%}
+            {%- if unified_activity -%}
+              <script src="{{ 'guided-activity-selection.js' | asset_url }}" defer="defer"></script>
+            {%- endif -%}
+
+            {%- for block in product_blocks -%}
               {%- case block.type -%}
                 {%- when '@app' -%}
                   {% render block %}
@@ -106,6 +131,9 @@
                       </h2>
                     </a>
                   </div>
+                  {%- unless unified_activity -%}
+                    {% render 'guided-activity-intro', product: product %}
+                  {%- endunless -%}
                 {%- when 'price' -%}
                   <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
                     {%- render 'price',
@@ -193,15 +221,31 @@
                     {%- endif -%}
                   </p>
                 {%- when 'description' -%}
+                  {%- if unified_activity -%}
+                    {% render 'guided-activity-intro', product: product %}
+                  {%- endif -%}
                   {%- if product.description != blank -%}
                     <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                       {{ product.description }}
                     </div>
                   {%- endif -%}
                 {%- when 'collapsible_tab_events' -%}
-                  {% render 'collapsible-tab-events-lista-eventi', product: product, block: block, section: section %}
+                  {%- if unified_activity -%}
+                    {% render 'guided-activity-summary', product: product, block: block, section: section %}
+                  {%- else -%}
+                    {% render 'collapsible-tab-events-lista-eventi', product: product, block: block, section: section %}
+                  {%- endif -%}
                 {%- when 'my-button' -%}
                   {% render 'my-button-request-info', block: block, section: section %}
+                  {%- if unified_activity and block.id == contact_block.id -%}
+                    <p class="guided-summary__note quick-add-hidden">
+                      {%- if request.locale.iso_code == 'it' -%}
+                        La guida conferma la disponibilità dopo la richiesta.
+                      {%- else -%}
+                        The guide confirms availability after you enquire.
+                      {%- endif -%}
+                    </p>
+                  {%- endif -%}
                 {%- when 'sku' -%}
                   <p
                     class="product__sku{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"

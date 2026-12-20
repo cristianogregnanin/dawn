@@ -69,6 +69,7 @@
           {{ block.shopify_attributes }}
         >
           {{ article.content }}
+          {% render 'article-guided-activity', article: article %}
         </div>
 
       {%- when 'share' -%}

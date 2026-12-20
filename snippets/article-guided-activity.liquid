@@ -1,0 +1,18 @@
+{%- liquid
+  case article.handle
+    when 'news/traversata-scialpinistica-rifugio-rosetta-vezzana-farangole-falcade'
+      assign activity = all_products['corso-base-di-scialpinismo']
+    when 'news/due-tipi-di-soste-per-l-alpinismo', 'news/moiazza-pala-delle-masenade-via-solda'
+      assign activity = all_products['multipitch-in-dolomiti-livello-facile']
+  endcase
+-%}
+{%- if activity != blank -%}
+  <p data-guided-activity-link>
+    {% if request.locale.iso_code == 'it' %}
+      Vuoi fare pratica con una guida alpina?
+    {% else %}
+      Want to practise with a mountain guide?
+    {% endif %}
+    <a href="{{ activity.url }}">{{ activity.title | escape }}</a>
+  </p>
+{%- endif -%}

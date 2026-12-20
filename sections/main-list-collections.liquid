@@ -39,7 +39,9 @@
           {% render 'card-collection',
             card_collection: collection,
             media_aspect_ratio: section.settings.image_ratio,
-            columns: 3
+            columns: 3,
+            mobile_columns: section.settings.columns_mobile,
+            first_card: forloop.first
           %}
         </li>
       {%- endfor -%}

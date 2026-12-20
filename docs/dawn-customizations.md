@@ -162,7 +162,8 @@ Il commit locale `17aa4654` su main registra i quattro file M e i sei ?? indicat
 - [x] 20 dicembre 2026. Template prodotto comune, tre prove su sette URL. [Report mobile](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/09-core-web-vitals-mobile.md).
 - [x] 20 dicembre 2026. Confrontate quattro configurazioni locali su sette URL, 84 prove.
 - [x] Anteprima prodotto e Lighthouse ripetuti con le foto aggiornate.
-- [ ] Misurare gli altri template IT ed EN.
+- [x] Prima misura degli altri template IT ed EN il 20 dicembre 2026. Vedi anteprima contenuti.
+- [ ] Validare anteprima contenuti e verificare separatamente il CLS delle collezioni.
 - [x] 20 dicembre 2026. Foto mancante ripristinata nella pagina Shopify IT del popup e verificata su Pelmo e Sentiero. Nessun rilascio Dawn.
 - [ ] Verificare le integrazioni a ogni aggiornamento e annotare qui cambiamenti, test e stato live.
 
@@ -184,3 +185,13 @@ Nessuna pubblicazione. [Risultati e prove](/home/cristiano/.codex/worktrees/d69f
 Dopo la validazione del titolare, i quattro file del commit `6747d14f` sono stati caricati sul tema MAIN 120610914437. Backup `~/.local/share/laguidalpina-backups/MAIN-120610914437-20261220-fdQEC8.tar.gz`. Confronto integrale prima e dopo, 382 → 383 file. I soli quattro file interessati coincidono con l’anteprima. Ripristino secondo le indicazioni precedenti.
 
 [Report e prove di produzione](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/09-core-web-vitals-mobile.md). Verificate 204 URL, 170 cambi tariffa, 40 selezioni di partenza e 14 interazioni mobile. LCP mediano su 21 misure da 5,56 a 3,62 s, Garda EN da 3,70 a 3,47 s. Restano aperti gli altri template.
+
+## 20 dicembre 2026 · anteprima contenuti
+
+Solo copia 212692631901. MAIN invariato. [Prove e attività aperte](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/dawn-contenuti-2026-12-20.md).
+
+- `templates/index.json` limita tre sfondi a 1920 px. In caso di modifiche da editor riapplicare solo le tre regole CSS alla versione aggiornata. Non sovrascrivere l’intero template.
+- `sections/main-list-collections.liquid` passa colonne mobile e posizione a `snippets/card-collection.liquid`. Verificare anche la resa con una colonna. Gli altri chiamanti mantengono la dimensione precedente.
+- `sections/main-blog.liquid` usa il parametro lazy_load di `snippets/article-card.liquid` per dare priorità alla prima copertina.
+- `sections/main-article.liquid` e `sections/main-page.liquid` delegano il contenuto a `snippets/lga-body-images.liquid`. Controllare articoli con e senza copertina, immagini con loading esplicito e margini del vecchio editor. Lo snippet riconosce i tag img minuscoli seguiti da spazio. Per rimuoverlo ripristinare prima le due stampe originali di article.content e page.content.
+- Dopo aggiornamenti Dawn verificare se le funzioni native sostituiscono le modifiche, ripetere Theme Check e il confronto tra produzione e anteprima. Nessuna modifica ad app o file prodotto.

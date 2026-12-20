@@ -31,8 +31,11 @@
             style="--animation-order: {{ forloop.index }};"
           {% endif %}
         >
+          {%- assign lazy_load = true -%}
+          {%- if forloop.first %}{% assign lazy_load = false %}{% endif -%}
           {%- render 'article-card',
             article: article,
+            lazy_load: lazy_load,
             media_height: section.settings.image_height,
             media_aspect_ratio: article.image.aspect_ratio,
             show_image: section.settings.show_image,

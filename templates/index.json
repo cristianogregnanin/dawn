@@ -556,9 +556,9 @@
         "16371840437e75c9a3-1",
         "16371840437e75c9a3-2"
       ],
-      "custom_css": [
-        ".image-with-text {position: relative; background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(\"https:\/\/cdn.shopify.com\/s\/files\/1\/0363\/7965\/6325\/files\/WhatsApp_Image_2025-01-24_at_10.26.51.jpg?v=1737712631\") no-repeat center\/cover; color: #fff;}",
-        ".image-with-text .image-with-text__wrapper {position: relative; z-index: 1; color: #fff;}"
+      "custom_css":[
+        ".image-with-text{position:relative;background:linear-gradient(#000000b3, #000000b3), url(\"https:\/\/cdn.shopify.com\/s\/files\/1\/0363\/7965\/6325\/files\/WhatsApp_Image_2025-01-24_at_10.26.51.jpg?v=1737712631&width=1920\") no-repeat center\/cover;color:#fff;}",
+        ".image-with-text .image-with-text__wrapper{position:relative;z-index:1;color:#fff;}"
       ],
       "settings": {
         "image": "shopify:\/\/shop_images\/IMG_20180911_144242.jpg",
@@ -622,10 +622,10 @@
         "template--14172299395205__d1a870ca-28fd-4e08-a27f-ad378d145849-column-3",
         "991fcb3e-3a3b-4a43-a74f-aedc2896f6bc"
       ],
-      "custom_css": [
-        ".multicolumn {position: relative; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(\"https:\/\/cdn.shopify.com\/s\/files\/1\/0363\/7965\/6325\/files\/WhatsApp_Image_2025-01-24_at_10.29.49.jpg?v=1737712631\") no-repeat center; background-size: cover; color: #fff;}",
-        ".multicolumn .multicolumn__wrapper {position: relative; z-index: 1; color: #fff;}",
-        ".multicolumn__heading,.multicolumn__text,.multicolumn h1,.multicolumn h2,.multicolumn h3,.multicolumn h4,.multicolumn h5,.multicolumn h6 {color: #fff !important;}"
+      "custom_css":[
+        ".multicolumn{position:relative;background:linear-gradient(#000000b3, #000000b3), url(\"https:\/\/cdn.shopify.com\/s\/files\/1\/0363\/7965\/6325\/files\/WhatsApp_Image_2025-01-24_at_10.29.49.jpg?v=1737712631&width=1920\") no-repeat center\/cover;color:#fff;}",
+        ".multicolumn .multicolumn__wrapper{position:relative;z-index:1;color:#fff;}",
+        ".multicolumn__heading,.multicolumn__text,.multicolumn h1,.multicolumn h2,.multicolumn h3,.multicolumn h4,.multicolumn h5,.multicolumn h6{color:#fff !important;}"
       ],
       "settings": {
         "title": "",
@@ -783,11 +783,11 @@
         "heading",
         "text"
       ],
-      "custom_css": [
-        ".rich-text {position: relative; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(\"https:\/\/cdn.shopify.com\/s\/files\/1\/0363\/7965\/6325\/files\/WhatsApp_Image_2025-01-24_at_10.26.53.jpg?v=1737712631\") no-repeat center; background-size: cover; color: #fff;}",
-        ".rich-text .rich-text__wrapper {position: relative; z-index: 1; color: #fff;}",
-        ".rich-text__heading,.rich-text__text {color: inherit;}",
-        ".rich-text h1,.rich-text h2,.rich-text h3,.rich-text h4,.rich-text h5,.rich-text h6 {color: #fff !important;}"
+      "custom_css":[
+        ".rich-text{position:relative;background:linear-gradient(#000000b3, #000000b3), url(\"https:\/\/cdn.shopify.com\/s\/files\/1\/0363\/7965\/6325\/files\/WhatsApp_Image_2025-01-24_at_10.26.53.jpg?v=1737712631&width=1920\") no-repeat center\/cover;color:#fff;}",
+        ".rich-text .rich-text__wrapper{position:relative;z-index:1;color:#fff;}",
+        ".rich-text__heading,.rich-text__text{color:inherit;}",
+        ".rich-text h1,.rich-text h2,.rich-text h3,.rich-text h4,.rich-text h5,.rich-text h6{color:#fff !important;}"
       ],
       "settings": {
         "desktop_content_position": "center",

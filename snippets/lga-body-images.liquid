@@ -1,0 +1,28 @@
+{% doc %}
+  Defer inline images below the cover. Preserve explicit loading choices.
+  @param {string} content - Rich text from Shopify.
+  @param {object} [cover] - Article cover or position of the page section.
+{% enddoc %}
+{%- if cover and cover != 1 and content contains '<img ' -%}
+  {%- assign parts = content | split: '<img ' -%}
+  {{- parts.first -}}
+  {%- for part in parts offset: 1 -%}
+    {%- assign attributes = part | split: '>' | first -%}
+    {%- if attributes contains 'loading=' -%}
+      {{- part | prepend: '<img ' -}}
+    {%- else -%}
+      {{- part | prepend: '<img loading="lazy" ' -}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  {{ content }}
+{%- endif -%}
+{% stylesheet %}
+  /* Older blog posts set horizontal margins directly on full-width images. */
+  @media screen and (max-width: 749px) {
+    .article-template__content img[style*="margin"] {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+  }
+{% endstylesheet %}

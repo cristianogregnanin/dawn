@@ -66,6 +66,8 @@
                 class="motion-reduce"
                 {% unless lazy_load == false %}
                   loading="lazy"
+                {% else %}
+                  loading="eager" fetchpriority="high"
                 {% endunless %}
                 width="{{ article.image.width }}"
                 height="{{ article.image.height }}"

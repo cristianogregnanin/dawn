@@ -45,10 +45,6 @@
     assign half_width = '50vw'
     assign stacked_sizes = '(min-width: 750px) 50vw, 100vw'
   endif
-  assign preload_banner = false
-  if request.page_type == 'index' and section.index == 1 and section.settings.image_2 == blank
-    assign preload_banner = true
-  endif
   assign fetch_priority = 'auto'
   if section.index == 1
     assign fetch_priority = 'high'
@@ -83,7 +79,6 @@
           class: image_class,
           sizes: sizes,
           widths: widths,
-          preload: preload_banner,
           fetchpriority: fetch_priority
       }}
     </div>

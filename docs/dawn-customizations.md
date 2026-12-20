@@ -207,4 +207,9 @@ Nessuna nuova pubblicazione. [Riprova e dati per URL](/home/cristiano/.codex/wor
 
 - `sections/image-banner.liquid` passa preload al primo image_tag solo per banner singolo in prima posizione sulla home. Conservare srcset, sizes e priorità nativa. Se Dawn fornisce la stessa funzione, eliminare variabile e parametro personalizzati.
 - `layout/theme.liquid` anticipa insieme il carattere del testo e il grassetto sulle collezioni con strong e variante disponibile. Il flag collection_fonts_preloaded evita il secondo link nativo del carattere normale. Al ripristino togliere sia il blocco sia la condizione aggiuntiva. Non toccare il font dei titoli.
-- [ ] Verificare su copia Shopify il comportamento effettivo degli header Link, il numero di richieste per file e l’assenza di regressioni. Il test nel browser simula il precaricamento, non esegue il codice Liquid locale.
+- [x] Verificati gli header Link e le richieste su copia il 20 dicembre. Esito sotto.
+
+### Esito della copia 212695548253, 20 dicembre
+
+[Prove per URL e decisioni](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/dawn-anteprima-2026-12-20.md). Rimosso il preload aggiunto a sections/image-banner.liquid dopo il doppio download della copertina su mobile. Resta in prova esclusivamente layout/theme.liquid per le collezioni. La copia finale coincide con il tema di partenza per gli altri 383 file. Produzione invariata.
+- [ ] Valutare il compromesso tra stabilità e tempo di visualizzazione del testo prima del rilascio. Per la home cercare una soluzione senza precaricamento duplicato.

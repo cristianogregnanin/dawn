@@ -178,3 +178,9 @@ Nessuna pubblicazione. [Risultati e prove](/home/cristiano/.codex/worktrees/d69f
 ### Collaudo del 20 dicembre 2026
 
 [Anteprima separata](https://laguidalpina.it/products/pelmo-via-normale?preview_theme_id=212689584477) 212689584477, non pubblicata. Verificati i quattro file indicati sopra. Il JSON riletto omette soltanto content e page vuoti nel blocco date. Confrontate 204 URL, verificate 170 seconde tariffe e 40 selezioni di partenza. Tre giri Lighthouse su sette URL, mediana complessiva LCP da 5,56 a 3,92 s. Garda EN da 3,70 a 3,85 s. Vedi report mobile collegato sopra. Prima del rilascio, validare l'anteprima e confrontare nuovamente i file MAIN con 9327347c. Non sostituire l’intero tema. Per il ripristino riprendere i tre file originali dalla copia immediatamente precedente al rilascio e rimuovere lo snippet soltanto dopo aver tolto il render.
+
+### Produzione · 20 dicembre 2026, 16:54 CET
+
+Dopo la validazione del titolare, i quattro file del commit `6747d14f` sono stati caricati sul tema MAIN 120610914437. Backup `~/.local/share/laguidalpina-backups/MAIN-120610914437-20261220-fdQEC8.tar.gz`. Confronto integrale prima e dopo, 382 → 383 file. I soli quattro file interessati coincidono con l’anteprima. Ripristino secondo le indicazioni precedenti.
+
+[Report e prove di produzione](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/09-core-web-vitals-mobile.md). Verificate 204 URL, 170 cambi tariffa, 40 selezioni di partenza e 14 interazioni mobile. LCP mediano su 21 misure da 5,56 a 3,62 s, Garda EN da 3,70 a 3,47 s. Restano aperti gli altri template.

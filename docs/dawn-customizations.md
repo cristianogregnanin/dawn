@@ -212,4 +212,9 @@ Nessuna nuova pubblicazione. [Riprova e dati per URL](/home/cristiano/.codex/wor
 ### Esito della copia 212695548253, 20 dicembre
 
 [Prove per URL e decisioni](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/dawn-anteprima-2026-12-20.md). Rimosso il preload aggiunto a sections/image-banner.liquid dopo il doppio download della copertina su mobile. Resta in prova esclusivamente layout/theme.liquid per le collezioni. La copia finale coincide con il tema di partenza per gli altri 383 file. Produzione invariata.
-- [ ] Valutare il compromesso tra stabilità e tempo di visualizzazione del testo prima del rilascio. Per la home cercare una soluzione senza precaricamento duplicato.
+- [x] Valutato il compromesso e autorizzato il rilascio dei caratteri.
+- [ ] Per la home cercare una soluzione senza precaricamento duplicato.
+
+### Produzione · 20 dicembre 2026, ore 23:00 CET
+
+Pubblicato su MAIN 120610914437 solo `layout/theme.liquid` della versione 30882349. Riletti 384 file. Unica differenza rispetto al backup, il layout. Nessuna modifica alla copertina. Per il ripristino confrontare eventuali interventi successivi e recuperare solo il layout da `~/.local/share/laguidalpina-backups/MAIN-120610914437-20261220-fonts.tar.gz`. [Prove sul dominio pubblico](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/dawn-anteprima-2026-12-20.md).

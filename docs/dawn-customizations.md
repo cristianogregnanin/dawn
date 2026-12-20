@@ -1,0 +1,163 @@
+# Dawn — inventario e aggiornamenti di La Guida Alpina
+
+## Verifica del 20 dicembre 2026
+
+Confronto in sola lettura fra [Dawn v16.1.1](https://github.com/Shopify/dawn/tree/v16.1.1) (tag upstream verificato, e9ac9c0f, secondo genitore del merge 0fce8bef), main locale 34c6f9e5 con le modifiche di lavoro e tema principale laguidalpina-15, ID 120610914437, dominio laguidalpina.it. La base è la versione incorporata nel fork. Per questa verifica è stato usato il contenuto su disco, incluso il lavoro fuori da Git.
+
+| Confronto | Risultato |
+|---|---|
+| File distribuibili | 346 upstream, 382 locali, 382 in produzione |
+| Locale rispetto a Dawn | 264 identici, 36 aggiunti, 82 originali differenti. Tutti gli originali sono presenti |
+| 82 originali differenti | 50 JSON equivalenti dopo parsing, 16 JSON con valori o struttura diversi, 16 file Liquid o CSS |
+| Locale rispetto al live | 380 checksum MD5 coincidenti. Per markets.json e settings_data.json i contenuti restituiti da Shopify sono equivalenti dopo parsing JSON |
+| Stato Git prima della documentazione | 4 file modificati e 6 nuovi fuori da HEAD. Tutti e dieci coincidono con il live |
+
+Metodo ripetibile. Verificare il tag con git ls-remote e la parentela con git rev-parse. Confrontare i blob del tag e i file locali nelle directory del tema. Leggere il ruolo MAIN e paginare theme.files da Shopify Admin GraphQL fino a hasNextPage falso. Confrontare filename e checksumMd5, poi leggere il corpo delle differenze. Per i JSON ignorare il commento iniziale, gli spazi e l'ordine delle chiavi degli oggetti, mantenendo l'ordine degli array. I conteggi riguardano il codice e la configurazione. Il confronto non certifica l’esecuzione di app esterne, i valori dei metafield, l’assegnazione effettiva dei template o la resa visiva.
+
+## Priorità prima del prossimo aggiornamento
+
+1. **Consolidare la copia locale.** Il solo HEAD perderebbe parti del flusso di contatto, del riepilogo e del blog. Rivedere insieme le dieci righe marcate M o ?? e registrarle in un commit dedicato prima del prossimo merge. Nessun commit eseguito durante l’audit.
+2. **Isolare le integrazioni più estese.** main-product (+123/−1 righe), contact-form (+114/−4) e card-product (+67/−2) sono i primi punti da controllare. Estrarre solo logica autonoma. Mantenere nel chiamante i dati che servono dopo render e verificare il contratto fra card e ordinamento della collezione.
+3. **Ridurre il lavoro sui file condivisi.** Alla prima modifica pertinente, valutare CSS circoscritto e script dedicato per la griglia. Evitare riscritture dei 50 JSON equivalenti. Conservare i testi my nelle traduzioni IT/EN. Esaminare separatamente il titolo nascosto in main-page, gli script globali e il template haloroar. Il loro impatto SEO o prestazionale richiede misure.
+4. **Provare il prossimo tag in isolamento.** Usare un ramo dedicato da una base consolidata. Confrontare anche il live aggiornato, preservare configurazione e personalizzazioni dell’editor, eseguire Theme Check e verificare in anteprima IT/EN su mobile e desktop. Controllare home, ricerca, collezioni, blog, pagine e tutti i template prodotto assegnati. Provare selettore, date singole e multiweekend, CTA arancione, modulo, canonical, hreflang, JSON-LD e prezzi. Registrare risultati e rollback prima di ogni pubblicazione autorizzata.
+
+## Inventario dei 118 file del tema differenti da upstream
+
+La priorità di revisione è una stima. Alta per codice condiviso e impostazioni attive, media per dati e dipendenze condivise, bassa per file dedicati o differenze di serializzazione. M indica modifiche locali e ?? file ancora da registrare. I nomi delle sezioni JSON indicano i tipi configurati, anche se disabilitati.
+
+| File | Rispetto a Dawn | Git | Revisione | Funzione o controllo |
+|---|---|---|---|---|
+| `assets/base.css` | Originale modificato | — | Alta | Nasconde i prezzi nelle card e imposta a 18 px i link titolo. Verificare anche la ricerca. |
+| `assets/component-card.css` | Originale modificato | — | Alta | Regole di trasformazione per la continuità del gradiente. Controllare hover e immagini. |
+| `assets/component-product-variant-picker.css` | Originale modificato | — | Alta | Allineamento e spaziatura delle icone nelle opzioni. Provare la selezione. |
+| `assets/contact-analytics.js` | Aggiunta | ?? | Bassa | Eventi di apertura e conferma del modulo. Controllare duplicazioni in ambiente di prova. |
+| `assets/guided-activity-selection.js` | Aggiunta | ?? | Bassa | Sincronizza selezione attività e modulo. Cambiare variante e data. |
+| `assets/icon-people.svg` | Aggiunta | — | Bassa | Pittogramma di gruppo nel selettore. |
+| `assets/my-product-logistic.css` | Aggiunta | — | Bassa | Spaziature della logistica. Verificare margini e icone. |
+| `assets/section-main-product.css` | Originale modificato | — | Alta | Stili delle date e delle schede di partenza. Controllare il layout mobile. |
+| `config/markets.json` | Aggiunta | — | Bassa | Configurazione Markets del negozio. Verificare mercati e lingue. |
+| `config/settings_data.json` | Originale modificato | — | Alta | Impostazioni attive e preset del negozio. Preservare i valori live. |
+| `config/settings_schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `layout/theme.liquid` | Originale modificato | M | Alta | Script shopoe.net, contact-analytics e integrazione WhatsApp. Verificare caricamento singolo e sovrapposizioni. |
+| `locales/bg.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/cs.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/cs.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/da.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/da.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/de.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/de.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/el.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/en.default.json` | Originale modificato | — | Media | Traduzioni e chiavi my. Controllare FAQ, modulo e schede. |
+| `locales/en.default.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/es.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/es.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/fi.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/fi.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/fr.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/fr.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/hr.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/hu.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/id.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/it.json` | Originale modificato | — | Media | Traduzioni e chiavi my. Controllare FAQ, modulo e schede. |
+| `locales/it.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/ja.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/ja.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/ko.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/ko.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/lt.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/nb.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/nb.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/nl.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/nl.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/pl.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/pl.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/pt-BR.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/pt-BR.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/pt-PT.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/pt-PT.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/ro.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/ru.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/sk.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/sl.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/sv.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/sv.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/th.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/th.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/tr.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/tr.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/vi.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/zh-CN.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/zh-CN.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/zh-TW.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `locales/zh-TW.schema.json` | Originale modificato | — | Bassa | JSON equivalente. Evitare di riscriverlo. |
+| `sections/announcement-bar-contacts.liquid` | Aggiunta | — | Bassa | Barra annunci e contatti. Controllare mobile e lingua. |
+| `sections/collapsible-content.liquid` | Originale modificato | — | Alta | Adattamenti FAQ e intestazioni localizzate. Verificare blocchi aperti e chiusi. |
+| `sections/contact-form.liquid` | Originale modificato | M | Alta | Ancora MyContactForm, partenza, eventi e conferma. Verificare campi e messaggi. |
+| `sections/footer-group.json` | Originale modificato | — | Media | Sezioni configurate — footer |
+| `sections/footer.liquid` | Originale modificato | — | Alta | Credito personalizzato nel piè di pagina. |
+| `sections/header-group.json` | Originale modificato | — | Media | Sezioni configurate — announcement-bar, header |
+| `sections/header.liquid` | Originale modificato | — | Alta | Visibilità del carrello legata agli account cliente. Controllare menu e carrello. |
+| `sections/main-article.liquid` | Originale modificato | M | Alta | Richiamo article-guided-activity. Provare articoli con e senza collegamento. |
+| `sections/main-collection-product-grid.liquid` | Originale modificato | — | Alta | Riordino JavaScript per data delle card presenti nella griglia. Verificare filtri e paginazione. |
+| `sections/main-page.liquid` | Originale modificato | — | Alta | H1 nascosto con display:none. Verificare titolo visibile e accessibile per ciascun modello. |
+| `sections/main-product.liquid` | Originale modificato | M | Alta | Integra introduzione, riepilogo, date e richiesta informazioni. Provare attività con e senza date e cambio variante. |
+| `sections/my-logistica.liquid` | Aggiunta | — | Bassa | Logistica delle attività. Verificare ritrovo, orari e collegamenti alle mappe. |
+| `sections/my-socials-links.liquid` | Aggiunta | — | Bassa | Sezione social dedicata. Verificare destinazioni e icone. |
+| `snippets/article-guided-activity.liquid` | Aggiunta | ?? | Bassa | Tre articoli collegati per handle a due prodotti. Riprovare dopo cambi URL. |
+| `snippets/card-product.liquid` | Originale modificato | — | Alta | Calcola prossima edizione e durata, espone i dati per ordinare la griglia. Controllare partenze già iniziate. |
+| `snippets/collapsible-tab-events-legacy.liquid` | Aggiunta | — | Bassa | Compatibilità del calendario precedente. Provare dati storici. |
+| `snippets/collapsible-tab-events-lista-eventi.liquid` | Aggiunta | — | Bassa | Elenco edizioni e giornate. Verificare corsi su più weekend. |
+| `snippets/guided-activity-intro.liquid` | Aggiunta | ?? | Bassa | Introduzione attività. Verificare titolo e assenza di doppioni. |
+| `snippets/guided-activity-summary.liquid` | Aggiunta | ?? | Bassa | Riepilogo, durata, edizioni e selezione. Verificare fallback dei metafield. |
+| `snippets/icon-whatsapp.liquid` | Aggiunta | — | Bassa | Icona WhatsApp usata dai social. |
+| `snippets/my-button-request-info.liquid` | Aggiunta | — | Bassa | Pulsante di contatto e scorrimento. Controllare destinazione e colore. |
+| `snippets/product-variant-options.liquid` | Originale modificato | — | Alta | Scelta icona in base al nome variante. Verificare anche le etichette EN. |
+| `snippets/social-icons.liquid` | Originale modificato | — | Alta | Link WhatsApp esplicito. Controllare destinazione e accessibilità. |
+| `templates/404.json` | Originale modificato | — | Media | Sezioni configurate — main-404 |
+| `templates/agents.md.liquid` | Aggiunta | ?? | Bassa | Istruzioni bilingui per agenti su attività, richiesta e conferma. Verificare /agents.md. |
+| `templates/article.json` | Originale modificato | — | Media | Sezioni configurate — main-article |
+| `templates/cart.json` | Originale modificato | — | Media | Sezioni configurate — main-cart-items, main-cart-footer, featured-collection |
+| `templates/collection.json` | Originale modificato | — | Media | Sezioni configurate — main-collection-banner, main-collection-product-grid |
+| `templates/index.haloroar.liquid` | Aggiunta | — | Bassa | Template con layout none e lettura della query da content_for_header. Identificare app e utilizzo prima di intervenire. |
+| `templates/index.json` | Originale modificato | — | Media | Sezioni configurate — image-banner, featured-collection, slideshow, featured-product, collection-list, image-with-text, multicolumn, featured-blog, newsletter, rich-text |
+| `templates/list-collections.json` | Originale modificato | — | Media | Sezioni configurate — main-list-collections, newsletter |
+| `templates/page.chisono.json` | Aggiunta | — | Bassa | Sezioni configurate — image-banner, main-page, collection-list |
+| `templates/page.contact.json` | Originale modificato | — | Media | Sezioni configurate — main-page, image-banner, my-socials-links, contact-form, collection-list, newsletter |
+| `templates/page.json` | Originale modificato | — | Media | Sezioni configurate — image-banner, main-page, collection-list |
+| `templates/password.json` | Originale modificato | — | Media | Sezioni configurate — email-signup-banner |
+| `templates/product.altamontagna.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, featured-collection, collection-list, newsletter |
+| `templates/product.arrampicatasportiva.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.arvaday.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.attivita_di_un_giorno.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multirow, multicolumn, image-with-text, my-logistica, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.cascata.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, featured-collection, collection-list, newsletter |
+| `templates/product.ciapolata.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.corsoalpinismobase.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.corsoarrampicata.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.corsoferratedolomiti.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.corsoferratelagodigarda.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.corsoscialpinismo.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.ferrata.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, featured-collection, collection-list, newsletter |
+| `templates/product.json` | Originale modificato | — | Media | Sezioni configurate — main-product, image-with-text, multicolumn, related-products |
+| `templates/product.multipitch.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.multipitchgenerico.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, image-with-text, multicolumn, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.scialpinismo.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.scialpinismogenerico.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.vajo.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/product.vianormale.json` | Aggiunta | — | Bassa | Sezioni configurate — main-product, multicolumn, image-with-text, collapsible-content, contact-form, collection-list, featured-collection, newsletter |
+| `templates/search.json` | Originale modificato | — | Media | Sezioni configurate — main-search, collection-list, image-banner, newsletter |
+
+## File di progetto esclusi dal pacchetto Shopify
+
+Le differenze rispetto al tag includono .ruby-version e .ruby-gemset per Ruby, package.json e package-lock.json per gli strumenti Node, dawn.code-workspace per l’editor, README.md, AGENTS.md e docs/product_editions.md per istruzioni e contratto delle edizioni. In .theme-check.yml è disabilitato ContentForHeaderModification. Verificare il motivo e le dipendenze prima di cambiare questa regola. Questo inventario è stato aggiunto durante l’audit.
+
+## Consolidamento del 20 dicembre 2026
+
+Il commit locale `17aa4654` su main registra i quattro file M e i sei ?? indicati nella fotografia iniziale. I dieci blob Git coincidono con i checksum del tema MAIN. Theme Check segnala 37 avvisi e due errori UnknownFilter per applicable_disclosures in snippets/cart-disclosure-indicator.liquid e snippets/product-disclosures.liquid. Entrambi coincidono con il tag upstream. Nessuna pubblicazione effettuata.
+
+## Stato attività
+
+- [x] Consolidati i dieci file già pubblicati.
+- [x] [Mappati i 102 prodotti](product-template-map.md). Un solo template assegnato su 19.
+- [ ] Verificare le dipendenze delle app prima di rimuovere o rinominare file.
+- [ ] Misurare i tempi mobile per template prima di scegliere gli interventi.
+- [ ] Verificare le integrazioni a ogni aggiornamento e annotare qui cambiamenti, test e stato live.

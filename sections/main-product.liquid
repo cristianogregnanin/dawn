@@ -765,7 +765,7 @@
             </button>
             <div class="product-popup-modal__content-info">
               <h1 class="h2">{{ block.settings.page.title | escape }}</h1>
-              {{ block.settings.page.content }}
+              {% render 'lga-popup-content', popup_block: block %}
             </div>
           </div>
         </modal-dialog>

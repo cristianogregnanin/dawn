@@ -159,5 +159,22 @@ Il commit locale `17aa4654` su main registra i quattro file M e i sei ?? indicat
 - [x] Consolidati i dieci file già pubblicati.
 - [x] [Mappati i 102 prodotti](product-template-map.md). Un solo template assegnato su 19.
 - [ ] Verificare le dipendenze delle app prima di rimuovere o rinominare file.
-- [ ] Misurare i tempi mobile per template prima di scegliere gli interventi.
+- [x] 20 dicembre 2026. Template prodotto comune, tre prove su sette URL. [Report mobile](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/09-core-web-vitals-mobile.md).
+- [x] 20 dicembre 2026. Confrontate quattro configurazioni locali su sette URL, 84 prove.
+- [x] Anteprima prodotto e Lighthouse ripetuti con le foto aggiornate.
+- [ ] Misurare gli altri template IT ed EN.
+- [x] 20 dicembre 2026. Foto mancante ripristinata nella pagina Shopify IT del popup e verificata su Pelmo e Sentiero. Nessun rilascio Dawn.
 - [ ] Verificare le integrazioni a ogni aggiornamento e annotare qui cambiamenti, test e stato live.
+
+## 20 dicembre 2026 · Modifiche locali successive alla fotografia Git
+
+Nessuna pubblicazione. [Risultati e prove](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/09-core-web-vitals-mobile.md).
+
+- `templates/product.attivita_di_un_giorno.json` · CSS della sezione Domande, stessa immagine con width=960 fino a 749 px. Ricontrollare dopo salvataggi nell'editor.
+- `sections/main-product.liquid` · una riga di collegamento allo snippet dedicato `snippets/lga-popup-content.liquid`. Solo popup_e4hKdV. Verificare ID se si ricrea il blocco, attributo open di Dawn e HTML della pagina. Ogni immagine mantiene il proprio loading se già presente. Alle altre viene aggiunto lazy.
+- `snippets/product-thumbnail.liquid` · cinque righe per fetchpriority sulla foto in posizione 1 del template attività. Ricontrollare al merge la posizione fornita da product-media-gallery e se upstream fornisce già la priorità.
+- Theme Check su HEAD e copia modificata, stessi 39 rilievi per file, regola e messaggio, inclusi due errori UnknownFilter su applicable_disclosures. Per annullare, ripristinare solo i tre interventi indicati e rimuovere lo snippet dedicato insieme al render.
+
+### Collaudo del 20 dicembre 2026
+
+[Anteprima separata](https://laguidalpina.it/products/pelmo-via-normale?preview_theme_id=212689584477) 212689584477, non pubblicata. Verificati i quattro file indicati sopra. Il JSON riletto omette soltanto content e page vuoti nel blocco date. Confrontate 204 URL, verificate 170 seconde tariffe e 40 selezioni di partenza. Tre giri Lighthouse su sette URL, mediana complessiva LCP da 5,56 a 3,92 s. Garda EN da 3,70 a 3,85 s. Vedi report mobile collegato sopra. Prima del rilascio, validare l'anteprima e confrontare nuovamente i file MAIN con 9327347c. Non sostituire l’intero tema. Per il ripristino riprendere i tre file originali dalla copia immediatamente precedente al rilascio e rimuovere lo snippet soltanto dopo aver tolto il render.

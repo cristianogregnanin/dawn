@@ -1,0 +1,22 @@
+{% doc %}
+  Defer the experience comparison photos until Dawn opens the dialog.
+  @param {block} popup_block - Product popup block.
+{% enddoc %}
+{%- assign content = popup_block.settings.page.content -%}
+{%- if popup_block.id == 'popup_e4hKdV' and content contains '<img ' -%}
+  <style>
+    #PopupModal-{{ popup_block.id }}:not([open]) img { display: none; }
+  </style>
+  {%- assign parts = content | split: '<img ' -%}
+  {{- parts.first -}}
+  {%- for part in parts offset: 1 -%}
+    {%- assign attributes = part | split: '>' | first -%}
+    {%- if attributes contains 'loading=' -%}
+      {{- part | prepend: '<img ' -}}
+    {%- else -%}
+      {{- part | prepend: '<img loading="lazy" ' -}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  {{ content }}
+{%- endif -%}

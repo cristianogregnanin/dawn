@@ -200,3 +200,11 @@ Copia validata 212692631901. Rilascio su MAIN documentato di seguito. [Prove e a
 ### Produzione · 20 dicembre 2026 ore 18:25 CET
 
 Pubblicati solo gli otto file del tema del commit `8fd1637a` sul tema live 120610914437. Verificati 383 file prima e 384 dopo. Sette modificati, uno aggiunto. Per il ripristino confrontare prima eventuali modifiche successive, poi recuperare i sette originali da `~/.local/share/laguidalpina-backups/MAIN-120610914437-20261220-P2.tar.gz`. Rimuovere lo snippet nuovo solo dopo aver verificato che nessuna sezione lo richiami. Esiti nel report collegato sopra.
+
+## 20 dicembre sera · prova locale LCP e CLS
+
+Nessuna nuova pubblicazione. [Riprova e dati per URL](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/dawn-lcp-cls-2026-12-20.md).
+
+- `sections/image-banner.liquid` passa preload al primo image_tag solo per banner singolo in prima posizione sulla home. Conservare srcset, sizes e priorità nativa. Se Dawn fornisce la stessa funzione, eliminare variabile e parametro personalizzati.
+- `layout/theme.liquid` anticipa insieme il carattere del testo e il grassetto sulle collezioni con strong e variante disponibile. Il flag collection_fonts_preloaded evita il secondo link nativo del carattere normale. Al ripristino togliere sia il blocco sia la condizione aggiuntiva. Non toccare il font dei titoli.
+- [ ] Verificare su copia Shopify il comportamento effettivo degli header Link, il numero di richieste per file e l’assenza di regressioni. Il test nel browser simula il precaricamento, non esegue il codice Liquid locale.

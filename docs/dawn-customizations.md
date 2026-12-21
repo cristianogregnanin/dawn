@@ -225,4 +225,8 @@ Pubblicato su MAIN 120610914437 solo `layout/theme.liquid` della versione 308823
 
 - `layout/theme.liquid` richiama `snippets/lga-home-backgrounds.liquid` solo sulla home fuori dall’editor. Il CSS temporaneo conserva il fondo scuro mentre IntersectionObserver attende che la sezione si avvicini a 1400 px dal viewport. Al primo ingresso si ripristinano le regole originali di templates/index.json. Senza JS o IntersectionObserver gli sfondi sono subito disponibili.
 - Dopo modifiche da editor o aggiornamenti di Dawn ricontrollare le sezioni 1637184043c5d56bf1, d1a870ca-28fd-4e08-a27f-ad378d145849 e rich_text, il loro contenitore e i selettori. Se cambiano ID, riprovare scaricamenti e visibilità. Non duplicare gli URL nel codice. Per annullare rimuovere prima il richiamo e poi lo snippet.
-- [ ] Validazione visiva su dispositivo, anche scorrendo rapidamente su rete lenta. Rilascio da autorizzare separatamente. Prima di pubblicare confrontare nuovamente il tema live, salvare backup e limitare il caricamento ai due file.
+- [x] Validazione del titolare e autorizzazione ricevute. Rilascio del 21 dicembre alle 08:13 CET sul tema MAIN 120610914437. Vedi verifica di produzione sotto.
+
+### Produzione · 21 dicembre 2026
+
+Pubblicati solo il layout e lo snippet del commit `a96b070a`. Riletti 385 file identici alla copia validata. [Prove pubbliche e misure](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/home-2026-12-21.md). Backup verificato `~/.local/share/laguidalpina-backups/MAIN-120610914437-20261221-home.tar.gz`. Per il ripristino confrontare eventuali interventi successivi, ripristinare il solo richiamo nel layout allo stato precedente e rimuovere lo snippet dopo avere verificato che non sia più richiamato.

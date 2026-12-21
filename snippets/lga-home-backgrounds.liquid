@@ -1,0 +1,27 @@
+{% comment %}
+  The three lower home sections own their background URLs in templates/index.json.
+  Leave the original backgrounds intact without JavaScript and in print.
+{% endcomment %}
+<style media="screen">
+  .lga-defer #MainContent [id$="__1637184043c5d56bf1"]:not(.lga-ready) .image-with-text,
+  .lga-defer #MainContent [id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"]:not(.lga-ready) .multicolumn,
+  .lga-defer #MainContent [id$="__rich_text"]:not(.lga-ready) .rich-text {
+    background-image: linear-gradient(#000b, #000b);
+  }
+</style>
+<script>
+  (() => {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('lga-ready');
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: '1400px 0px' });
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('#MainContent > .shopify-section').forEach(section => observer.observe(section));
+    }, { once: true });
+    document.documentElement.classList.add('lga-defer');
+  })();
+</script>

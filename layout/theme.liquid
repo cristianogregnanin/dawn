@@ -330,6 +330,9 @@
     </script>
     <script src="https://shopoe.net/app.js" defer="defer"></script>
     <script src="{{ 'contact-analytics.js' | asset_url }}" defer="defer"></script>
+    {%- if request.page_type == 'index' and request.design_mode == false -%}
+      {% render 'lga-home-backgrounds' %}
+    {%- endif -%}
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}" data-contact-page-type="{{ request.page_type | escape }}"{% if product %} data-contact-product="{{ product.handle | escape }}"{% endif %}>

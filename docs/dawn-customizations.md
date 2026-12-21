@@ -218,3 +218,11 @@ Nessuna nuova pubblicazione. [Riprova e dati per URL](/home/cristiano/.codex/wor
 ### Produzione · 20 dicembre 2026, ore 23:00 CET
 
 Pubblicato su MAIN 120610914437 solo `layout/theme.liquid` della versione 30882349. Riletti 384 file. Unica differenza rispetto al backup, il layout. Nessuna modifica alla copertina. Per il ripristino confrontare eventuali interventi successivi e recuperare solo il layout da `~/.local/share/laguidalpina-backups/MAIN-120610914437-20261220-fonts.tar.gz`. [Prove sul dominio pubblico](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/dawn-anteprima-2026-12-20.md).
+
+## 21 dicembre 2026 · sfondi della home, solo anteprima
+
+[Collaudo IT/EN](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/home-2026-12-21.md). Il tema di prova 212695548253 ora contiene questa modifica rispetto al pubblico 120610914437. Nessuna scrittura sul tema pubblico.
+
+- `layout/theme.liquid` richiama `snippets/lga-home-backgrounds.liquid` solo sulla home fuori dall’editor. Il CSS temporaneo conserva il fondo scuro mentre IntersectionObserver attende che la sezione si avvicini a 1400 px dal viewport. Al primo ingresso si ripristinano le regole originali di templates/index.json. Senza JS o IntersectionObserver gli sfondi sono subito disponibili.
+- Dopo modifiche da editor o aggiornamenti di Dawn ricontrollare le sezioni 1637184043c5d56bf1, d1a870ca-28fd-4e08-a27f-ad378d145849 e rich_text, il loro contenitore e i selettori. Se cambiano ID, riprovare scaricamenti e visibilità. Non duplicare gli URL nel codice. Per annullare rimuovere prima il richiamo e poi lo snippet.
+- [ ] Validazione visiva su dispositivo, anche scorrendo rapidamente su rete lenta. Rilascio da autorizzare separatamente. Prima di pubblicare confrontare nuovamente il tema live, salvare backup e limitare il caricamento ai due file.

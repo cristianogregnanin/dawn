@@ -231,7 +231,7 @@ Pubblicato su MAIN 120610914437 solo `layout/theme.liquid` della versione 308823
 
 Pubblicati solo il layout e lo snippet del commit `a96b070a`. Riletti 385 file identici alla copia validata. [Prove pubbliche e misure](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/home-2026-12-21.md). Backup verificato `~/.local/share/laguidalpina-backups/MAIN-120610914437-20261221-home.tar.gz`. Per il ripristino confrontare eventuali interventi successivi, ripristinare il solo richiamo nel layout allo stato precedente e rimuovere lo snippet dopo avere verificato che non sia più richiamato.
 
-## 21 dicembre 2026 · Contatti IT ed EN, solo copia 212695548253
+## 21 dicembre 2026 · Contatti IT ed EN, dalla copia 212695548253 a MAIN
 
 In `templates/page.contact.json` la sezione image-banner 16378694532ffa68ba usa image_behavior none invece di ambient. Nessun cambiamento a sezioni Liquid, foto originali o modulo. Controllare inquadratura su telefono e desktop. Se l’editor modifica il template, riapplicare solo il singolo valore sulla versione corrente. Ripristino con ambient. [Misure e stato](/home/cristiano/.codex/worktrees/d69f974c-61eb-494f-a573-bbe51bebf10e/laguidalpinabackend/docs/reports/contatti-2026-12-21.md).
-- [ ] Validare la resa statica. Rilascio separato previa autorizzazione, backup e nuovo confronto.
+- [x] 21 dicembre 2026 ore 08:34 CET. Approvato e pubblicato solo templates/page.contact.json del commit 10b6c96b sul tema 120610914437. Riletti 385 file identici alla copia validata. Backup verificato ~/.local/share/laguidalpina-backups/MAIN-120610914437-20261221-contatti.tar.gz. Verifiche IT ed EN nel report collegato.

@@ -1,0 +1,49 @@
+{%- assign activities = product.metafields['shopify--discovery--product_recommendation'].related_products.value -%}
+{%- assign first_id = nil -%}
+{%- capture cards -%}
+  {%- for activity in activities -%}
+    {%- if activity.id == product.id or activity.id == first_id or activity.url == nil or activity.url == empty or activity.title == nil or activity.title == empty -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- liquid
+      assign days = activity.metafields.custom.activity_duration_days.value | default: activity.metafields.my_fields.duration.value | plus: 0
+      assign price = activity.price_min | money_without_trailing_zeros
+      assign kind = activity.type | downcase
+    -%}
+    <a class="lga-rel__card" href="{{ activity.url | escape }}">
+      {%- if activity.featured_image -%}
+        {{ activity.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '360,540,720,960,1200', sizes: '(min-width: 1150px) 505px, (min-width: 750px) 45vw, 92vw', alt: '' }}
+      {%- endif -%}
+      <div class="lga-rel__info">
+        {%- if days > 0 -%}
+          <div class="lga-rel__duration">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="#c26200" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l4 2"/></svg>
+            {{ days }} {% if days == 1 %}{{ 'lga_related.day' | t }}{% else %}{{ 'lga_related.days' | t }}{% endif %}
+          </div>
+        {%- endif -%}
+        <h3>{{ activity.title | escape }}</h3>
+        <div class="lga-rel__bottom">
+          <span>{{ 'products.product.price.from_price_html' | t: price: price }}</span>
+          <span>{% if kind == 'ferrata' or kind == 'via ferrata' %}{{ 'lga_related.ferrata' | t }}{% else %}{{ 'lga_related.activity' | t }}{% endif %}<i aria-hidden="true">→</i></span>
+        </div>
+      </div>
+    </a>
+    {%- if first_id != nil -%}{%- break -%}{%- endif -%}
+    {%- assign first_id = activity.id -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if cards != empty -%}
+  {{ 'lga-related-activities.css' | asset_url | stylesheet_tag }}
+  <section class="lga-rel page-width" aria-labelledby="related-{{ section.id }}">
+    <h2 id="related-{{ section.id }}">{{ 'lga_related.heading' | t }}</h2>
+    <div class="lga-rel__grid">{{ cards }}</div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "LGA · Related activities",
+  "enabled_on": { "templates": ["product"] },
+  "settings": []
+}
+{% endschema %}

@@ -105,6 +105,13 @@
     "product_title": "Example product title",
     "collection_title": "Your collection's name"
   },
+  "lga_related": {
+    "heading": "You might also like",
+    "ferrata": "Explore the via ferrata",
+    "activity": "Explore the activity",
+    "day": "day",
+    "days": "days"
+  },
   "products": {
     "product": {
       "add_to_cart": "Add to cart",

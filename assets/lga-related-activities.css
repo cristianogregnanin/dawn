@@ -1,0 +1,28 @@
+.lga-rel.page-width { max-width: 112rem; padding-block: 4rem 5rem; letter-spacing: normal; }
+.lga-rel h2, .lga-rel h3 { color: #262f3d; font-weight: 600; line-height: 1.2; letter-spacing: normal; }
+.lga-rel h2 { margin: 0 0 2.8rem; font-size: 3.6rem; }
+.lga-rel h2::before { content: ''; display: block; width: 46px; height: 4px; background: #e67600; margin-bottom: 15px; }
+.lga-rel__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.8rem; }
+.lga-rel__card { display: flex; flex-direction: column; border: 1px solid #dedfe0; background: white; border-radius: 12px; overflow: hidden; color: #252d39; text-decoration: none; }
+.lga-rel__card:hover h3, .lga-rel__card:focus-visible h3 { text-decoration: underline; text-underline-offset: .3rem; }
+.lga-rel__card:focus-visible { outline: 3px solid #263549; outline-offset: 3px; }
+.lga-rel__card img { width: 100%; aspect-ratio: 2; height: auto; object-fit: cover; }
+.lga-rel__info { display: flex; flex: 1; flex-direction: column; padding: 2rem 2.4rem; }
+.lga-rel__duration { display: flex; align-items: center; gap: .7rem; font-size: 1.6rem; color: #555e67; }
+.lga-rel h3 { margin: .8rem 0 1.7rem; font-size: 2.5rem; overflow-wrap: anywhere; }
+.lga-rel__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; border-top: 1px solid #e6e7e8; margin-top: auto; padding-top: 1.5rem; font-size: 1.8rem; font-weight: 600; }
+.lga-rel__bottom span { display: flex; align-items: center; gap: .9rem; }
+.lga-rel__bottom i { font: 22px/32px Arial,sans-serif; text-align: center; background: #e77600; color: white; width: 32px; border-radius: 50%; }
+@media screen and (max-width: 749px) {
+  .lga-rel.page-width { padding: 2.5rem 1.8rem 3rem; }
+  .lga-rel h2 { font-size: 2.6rem; margin-bottom: 1.9rem; }
+  .lga-rel__grid { grid-template-columns: minmax(0,1fr); gap: 1.8rem; }
+  .lga-rel__card img { aspect-ratio: 2.16; }
+  .lga-rel__info { padding: 1.4rem 1.6rem; }
+  .lga-rel__duration { font-size: 1.4rem; }
+  .lga-rel h3 { font-size: 2.1rem; margin: .6rem 0 1.2rem; }
+  .lga-rel__bottom { font-size: 1.6rem; padding-top: 1.1rem; }
+}
+/* Keep the climbers in frame in these two portrait photos. */
+.lga-rel__card[href$="/ferrata-fusetti-al-sass-de-stria"] img { object-position: center 95%; }
+.lga-rel__card[href$="/ferrata-ra-pegna-e-ra-bujela"] img { object-position: center 32%; }

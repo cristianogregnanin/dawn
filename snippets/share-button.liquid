@@ -10,15 +10,23 @@
 {% enddoc %}
 <script src="{{ 'share.js' | asset_url }}" defer="defer"></script>
 
+{%- liquid
+  assign lga_label = block.settings.share_label
+  if request.locale.iso_code == 'it' or request.locale.iso_code == 'en'
+    if lga_label == 'Share' or lga_label == 'Condividi'
+      assign lga_label = 'general.share.lga_label' | t
+    endif
+  endif
+-%}
 <share-button id="Share-{{ section.id }}" class="share-button quick-add-hidden" {{ block.shopify_attributes }}>
   <button class="share-button__button hidden">
     <span class="svg-wrapper">{{ 'icon-share.svg' | inline_asset_content }}</span>
-    {{ block.settings.share_label | escape }}
+    {{ lga_label | escape }}
   </button>
   <details id="Details-{{ block.id }}-{{ section.id }}">
     <summary class="share-button__button">
       <span class="svg-wrapper">{{ 'icon-share.svg' | inline_asset_content }}</span>
-      {{ block.settings.share_label | escape }}
+      {{ lga_label | escape }}
     </summary>
     <div class="share-button__fallback motion-reduce">
       <div class="field">

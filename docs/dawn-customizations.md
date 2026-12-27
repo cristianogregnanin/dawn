@@ -249,3 +249,11 @@ Playwright sul tema di prova e poi sul dominio, 204/204 URL per ambiente, due co
 ## 27 dicembre 2026 · Accessibilità del modulo
 
 Eccezione minima in sections/contact-form.liquid. Aggiunto required al campo email già indicato obbligatorio e aria-label tramite traduzioni esistenti a prodotto, data storica ed edizione. Nessuna variazione al payload o alle opzioni. Dopo la prova su 12 URL e il deploy del singolo file, rilettura identica. Primo passaggio 141/206, secondo passaggio 206/206 con controlli nativi ed etichette. Nessun invio al negozio. Preservare questi attributi al prossimo merge. Prove nel report del backend rilascio-2026-12-27/modulo.csv. Per il ripristino riprendere la versione del file di 6ca27efe.
+
+## SEO-002, SEO-003 e SEO-004 · 27 dicembre 2026
+
+Base 0f9776e3. Anteprima 212791886173 e live 120610914437. Evidenze e operazioni Admin nel backend, docs/reports/seo-001-010-2026-12-27/README.md.
+
+- layout/theme.liquid delega il tag description a snippets/lga-page-description.liquid. Mantiene page_description, salvo indice collezioni duplicato della home. Su catalogo generale e due policy usa testi IT/EN solo se manca la descrizione. Contatti, FAQ e indice blog usano Shopify.
+- templates/article.json porta la condivisione IT a Condividi, con traduzione EN Share registrata separatamente. snippets/share-button.liquid legge general.share.lga_label da locales/it.json ed en.default.json per i soli valori standard Share e Condividi nelle due lingue. Conserva testi personalizzati e altre lingue. Al prossimo merge Dawn preservare il pulsante e il fallback summary.
+- Shopify CLI 4.3.0 con --only e --nodelete. Riletti i sei file, JSON confrontati senza intestazioni generate. Theme Check invariato rispetto alla base (2 errori UnknownFilter, 37 avvisi). DOM a 1280 px su 252 URL, a 390 px su 50 incluse le 30 pagine articolo. Per il ripristino autorizzato confrontare le revisioni live con Git, ripristinare i file della base prima di togliere il nuovo snippet, ripristinare separatamente le traduzioni Admin e ricontrollare le due lingue.

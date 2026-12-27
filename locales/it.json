@@ -45,6 +45,7 @@
       "view_empty_cart": "Visualizza carrello"
     },
     "share": {
+      "lga_label": "Condividi",
       "copy_to_clipboard": "Copia link",
       "share_url": "Link",
       "success_message": "Link copiato negli appunti",

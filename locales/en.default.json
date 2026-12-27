@@ -45,6 +45,7 @@
       "item_added": "Item added to your cart"
     },
     "share": {
+      "lga_label": "Share",
       "close": "Close share",
       "copy_to_clipboard": "Copy link",
       "share_url": "Link",

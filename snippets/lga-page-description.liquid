@@ -1,0 +1,39 @@
+{%- comment -%}Only system pages lacking a dedicated description. Preserve merchant edits.{%- endcomment -%}
+{%- liquid
+  assign description = page_description
+  assign locale = request.locale.iso_code
+  assign path = request.path | remove_first: request.locale.root_url | prepend: '/' | replace: '//', '/'
+  if locale == 'it' or locale == 'en'
+    if path == '/collections'
+      if locale == 'it'
+        assign description = 'Scegli la tua attività in montagna per zona o disciplina. Confronta ferrate, arrampicate, vie normali, ciaspolate e corsi con guida alpina.'
+      else
+        assign description = 'Choose a mountain trip by area or activity. Explore guided via ferratas, rock climbs, summit routes, snowshoe hikes and courses.'
+      endif
+    elsif description == blank
+      case path
+        when '/collections/all'
+          if locale == 'it'
+            assign description = 'Sfoglia tutte le uscite e i corsi di Cristiano Gregnanin. Consulta prezzi, difficoltà e requisiti delle attività e chiedi informazioni alla guida.'
+          else
+            assign description = 'Browse all trips and courses with mountain guide Cristiano Gregnanin. Check prices, difficulty and requirements, then ask about availability.'
+          endif
+        when '/policies/refund-policy'
+          if locale == 'it'
+            assign description = 'Consulta le condizioni di annullamento delle uscite con La Guida Alpina, incluse le rinunce dei partecipanti e le variazioni dovute al meteo.'
+          else
+            assign description = 'Read the cancellation terms for guided outings, including participant cancellations and changes due to weather. The full terms are in Italian.'
+          endif
+        when '/policies/terms-of-service'
+          if locale == 'it'
+            assign description = 'Leggi le condizioni di partecipazione alle attività di La Guida Alpina, le modalità di iscrizione e gli impegni della guida e dei partecipanti.'
+          else
+            assign description = 'Review the booking and participation terms for guided mountain activities and the responsibilities of guides and participants. Full terms in Italian.'
+          endif
+      endcase
+    endif
+  endif
+-%}
+{%- if description != blank -%}
+  <meta name="description" content="{{ description | escape }}">
+{%- endif -%}

@@ -74,6 +74,7 @@
             spellcheck="false"
             autocapitalize="off"
             value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            required
             aria-required="true"
             {% if form.errors contains 'email' %}
               aria-invalid="true"
@@ -145,7 +146,7 @@
           {%- endcapture -%}
           {%- if legacy_date_options != blank -%}
           <div class="field">
-            <select name="contact[data-evento]" id="my-next_dates" class="field__input" style="padding-top: 0.8rem;">
+            <select name="contact[data-evento]" aria-label="{% if is_course %}{{ 'my.corso.choose' | t | escape }}{% else %}{{ 'my.choose_date' | t | escape }}{% endif %}" id="my-next_dates" class="field__input" style="padding-top: 0.8rem;">
               <option value="" disabled selected hidden>
                 {% if is_course %}{{ 'my.corso.choose' | t }}{% else %}{{ 'my.choose_date' | t }}{% endif %}
               </option>
@@ -207,7 +208,7 @@
           {%- endcapture -%}
           {%- if edition_options != blank -%}
           <div class="field">
-            <select name="contact[edition]" id="my-next_dates" class="field__input" style="padding-top: 0.8rem;">
+            <select name="contact[edition]" aria-label="{{ 'my.choose_edition' | t | escape }}" id="my-next_dates" class="field__input" style="padding-top: 0.8rem;">
               <option value="" disabled selected hidden>{{ 'my.choose_edition' | t }}</option>
               {{ edition_options }}
             </select>
@@ -218,7 +219,7 @@
 
       {%- if product.title -%}
         <div class="field">
-          <input type="text" id="ContactForm-product" class="field__input" name="contact[{{ product.title | escape }}]" value="{{ product.title | escape }}" readonly style="padding-bottom: 15px;padding-top: 15px;">
+          <input type="text" id="ContactForm-product" aria-label="{{ 'sections.cart.headings.product' | t | escape }}" class="field__input" name="contact[{{ product.title | escape }}]" value="{{ product.title | escape }}" readonly style="padding-bottom: 15px;padding-top: 15px;">
        </div>
       {%- endif -%}
 

@@ -19,6 +19,7 @@
     },
     "16378694532ffa68ba": {
       "type": "image-banner",
+      "custom_css": [".banner {min-height: clamp(260px, 32vw, 460px);}", ".banner__content:has(.banner__box:empty) {display: none;}"],
       "settings": {
         "image": "shopify://shop_images/Arrampicata_lumignano_araba_fenice_Cristiano_Gregnanin_Guida_Alpina_Certificata_Dolomiti_1.jpg",
         "image_2": "shopify://shop_images/DSC05889.jpg",
@@ -29,16 +30,16 @@
         "desktop_content_alignment": "center",
         "show_text_box": true,
         "color_scheme": "background-1",
-        "stack_images_on_mobile": true,
+        "stack_images_on_mobile": false,
         "mobile_content_alignment": "center",
-        "show_text_below": true
+        "show_text_below": false
       }
     },
     "16406933290eb90ed2": {
       "type": "my-socials-links",
       "custom_css": [],
       "settings": {
-        "color_scheme": "accent-2",
+        "color_scheme": "background-1",
         "full_width": true
       }
     },

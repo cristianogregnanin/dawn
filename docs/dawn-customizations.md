@@ -279,3 +279,7 @@ Nella copia B il banner usa la foto Becco di Mezzodì 0 e il testo sui cinque gi
 ### SEO-012 · Testo annuale, 28 dicembre 2026
 
 Il messaggio del banner lga_en_hero in templates/index.json presenta le attività estive e invernali. Sostituisce il riferimento ai cinque giorni. Titolo, foto, CTA e profilo invariati. Evidenze nel registro Rails SEO-012.
+
+### SEO-015 · Contatti IT/EN, 28 dicembre 2026
+
+Solo page.contact.json usa my-socials-links. Stili confinati alla sezione personalizzata, qualifica lga_contact.qualification nei due locali, H1 col nome e recapiti tel/mailto. Banner nativo a due colonne anche su mobile con altezza limitata da custom_css. Mantenere privo di blocchi il banner fotografico. Social da impostazioni esistenti, WhatsApp invariato. Modulo indipendente. Base 8828446c, prove nel registro Rails SEO-015.

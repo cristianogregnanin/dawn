@@ -106,6 +106,7 @@
     "product_title": "Example product title",
     "collection_title": "Your collection's name"
   },
+  "lga_contact": { "qualification": "Certified mountain guide" },
   "lga_home": {
     "blog": "From the blog",
     "reviews": "What my clients say"

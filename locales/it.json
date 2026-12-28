@@ -106,6 +106,7 @@
     "product_title": "Esempio di titolo del prodotto",
     "collection_title": "Nome della collezione"
   },
+  "lga_contact": { "qualification": "Guida alpina certificata" },
   "lga_home": {
     "blog": "Articoli del blog",
     "reviews": "Cosa dicono i miei clienti"

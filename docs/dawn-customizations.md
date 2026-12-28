@@ -263,3 +263,7 @@ Base 0f9776e3. Anteprima 212791886173 e live 120610914437. Evidenze e operazioni
 Base e34580cf, sezioni originali uguali al tag e9ac9c0f e al tema 120610914437. Template e impostazioni confrontati in JSON con il tema live prima del lavoro. Nessuna pubblicazione. Registro Rails in docs/reports/seo-012-home/README.md.
 
 Quattro istanze in templates/index.json usano image-banner, image-with-text, collection-list e rich-text nativi. Le sezioni chiamano snippets/lga-home-visibility.liquid. Su index EN la chiave dopo __ identifica le sezioni lga_en_hero, lga_en_profile, lga_en_trips e lga_en_contact. Sono escluse nelle altre lingue. Le istanze image_banner e 1637184043c5d56bf1 sono escluse solo in inglese. Non rinominare o duplicare le istanze senza aggiornare lo snippet. Il banner carica assets/lga-home-en.css e priorità alta per la foto. Nessuno script aggiunto. Link e dati delle collezioni risolti da Shopify. CTA alla pagina contacts. Dopo aggiornamenti Dawn verificare gli agganci prima di schema, le chiavi e la precedenza dei CSS. Ripristino del solo intervento con revert e verifica del template corrente prima di eventuale rilascio.
+
+### SEO-012 · 28 dicembre · Anteprima Shopify B
+
+Copia non pubblicata 212814070109 del MAIN 120610914437. Il banner nativo accetta un solo blocco text. Il nome e la località sono il primo strong del titolo con stile dedicato nel CSS EN. Conservare il grassetto nell’editor. Sette file riletti dalla copia e verificati. Evidenze e limiti nel registro Rails SEO-012. Nessun aggiornamento del tema pubblico.

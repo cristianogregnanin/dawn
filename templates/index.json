@@ -801,17 +801,10 @@
     "lga_en_hero": {
       "type": "image-banner",
       "blocks": {
-        "guide": {
-          "type": "text",
-          "settings": {
-            "text": "Cristiano Gregnanin · Agordo, Italy",
-            "text_style": "caption-with-letter-spacing"
-          }
-        },
         "title": {
           "type": "heading",
           "settings": {
-            "heading": "Your private guide in the Dolomites",
+            "heading": "<strong>Cristiano Gregnanin · Agordo, Italy<\/strong> Your private guide in the Dolomites",
             "heading_size": "h0"
           }
         },
@@ -833,7 +826,6 @@
         }
       },
       "block_order": [
-        "guide",
         "title",
         "message",
         "ask"

@@ -36,6 +36,12 @@
   text-wrap: balance;
   line-height: 1.12;
 }
-[id$="__lga_en_hero"] .banner__text.caption-with-letter-spacing {
+[id$="__lga_en_hero"] .banner__heading strong:first-child {
+  display: block;
+  font-size: 1.3rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin-bottom: 1.6rem;
   text-shadow: 0 1px 3px #101726;
 }

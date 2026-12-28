@@ -1,3 +1,5 @@
+{%- capture lga_visibility -%}{% render 'lga-home-visibility', section_id: section.id %}{%- endcapture -%}
+{%- unless lga_visibility == 'hidden' -%}
 {{ 'component-image-with-text.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
@@ -106,6 +108,8 @@
     </div>
   </div>
 </div>
+
+{%- endunless -%}
 
 {% schema %}
 {

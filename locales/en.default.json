@@ -106,6 +106,10 @@
     "product_title": "Example product title",
     "collection_title": "Your collection's name"
   },
+  "lga_home": {
+    "blog": "From the blog",
+    "reviews": "What my clients say"
+  },
   "lga_related": {
     "heading": "You might also like",
     "ferrata": "Explore the via ferrata",

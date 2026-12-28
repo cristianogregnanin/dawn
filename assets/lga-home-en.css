@@ -1,0 +1,108 @@
+/* Native Dawn banner, scoped to the English homepage. */
+@media screen and (min-width: 750px) {
+  #MainContent [id$="__lga_en_hero"] .banner { min-height: clamp(56rem, 55vw, 90rem); }
+}
+[id$="__lga_en_hero"] .banner__media img { object-position: center 3%; }
+[id$="__lga_en_hero"] .banner::after {
+  background: linear-gradient(90deg, #0d1b2fed, #0d1b2fa8 35%, transparent 58%);
+  opacity: 1 !important;
+}
+#MainContent [id$="__lga_en_hero"] .banner__box {
+  background: transparent;
+  color: white;
+  max-width: min(46vw, 58rem);
+}
+[id$="__lga_en_hero"] .banner__heading {
+  color: inherit;
+}
+[id$="__lga_en_hero"] .button,
+[id$="__lga_en_contact"] .button {
+  --color-button: 229, 119, 8;
+  --color-button-text: 22, 27, 38;
+}
+@media screen and (max-width: 749px) {
+  [id$="__lga_en_hero"] .banner::after {
+    display: none;
+  }
+  [id$="__lga_en_hero"] .banner__media img {
+    object-position: center 22%;
+  }
+  #MainContent [id$="__lga_en_hero"] .banner__content {
+    min-height: 0;
+    background: #222c3a;
+    align-items: flex-end;
+    padding: 0;
+  }
+  #MainContent [id$="__lga_en_hero"] .banner__box {
+    max-width: 100%;
+    padding: 2rem;
+  }
+}
+[id$="__lga_en_hero"] .banner__heading {
+  text-wrap: balance;
+  line-height: 1.12;
+}
+[id$="__lga_en_hero"] .banner__heading strong:first-child {
+  display: block;
+  font-size: 1.3rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin-bottom: 1.6rem;
+  text-shadow: 0 1px 3px #101726;
+}
+
+/* English homepage reviews. Keep the four native editor blocks and their copy. */
+html[lang="en"] #MainContent [id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] > .multicolumn {
+  background: #2e3340;
+  padding-block: 1.5rem;
+}
+[id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn__title {
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+[id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+}
+[id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-list__item {
+  width: 100%;
+  max-width: none;
+  background: #fff;
+  border-radius: .6rem;
+  text-align: left;
+}
+#MainContent [id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-card__info {
+  color: #2e3340;
+  padding: 2.6rem 3rem;
+  line-height: 1.55;
+  letter-spacing: .025em;
+}
+#MainContent [id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-card__info h3 {
+  color: #2e3340 !important;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+[id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-card__info h3::before {
+  content: "";
+  width: 2.8rem;
+  height: .3rem;
+  background: #e57708;
+}
+[id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .button {
+  --color-button: 229, 119, 8;
+  --color-button-text: 22, 27, 38;
+}
+@media screen and (max-width: 749px) {
+  [id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-list {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0 1.5rem;
+  }
+  #MainContent [id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-card__info {
+    padding: 2rem;
+  }
+}

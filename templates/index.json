@@ -388,7 +388,7 @@
         "padding_bottom": 36
       }
     },
-    "16389893349c91de9a": {
+    "lga_piccole_dolomiti": {
       "type": "featured-collection",
       "settings": {
         "collection": "piccole-dolomiti",
@@ -797,10 +797,186 @@
         "padding_top": 40,
         "padding_bottom": 52
       }
+    },
+    "lga_en_hero": {
+      "type": "image-banner",
+      "blocks": {
+        "title": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Cristiano Gregnanin · Agordo, Italy<\/strong> Your private guide in the Dolomites",
+            "heading_size": "h0"
+          }
+        },
+        "message": {
+          "type": "text",
+          "settings": {
+            "text": "Join me for five days of multi-pitch climbing in the Dolomites. We’ll choose routes together to suit your experience and the conditions.",
+            "text_style": "body"
+          }
+        },
+        "ask": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Plan a trip with Cristiano",
+            "button_link_1": "shopify:\/\/pages\/contacts",
+            "button_style_secondary_1": false,
+            "button_label_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "message",
+        "ask"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/arrampicata-becco-di-mezzodi-cortina-Cristiano-Gregnanin-Guida-Alpina-Certificata-Dolomiti-0.jpg",
+        "image_overlay_opacity": 30,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-left",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
+        "color_scheme": "scheme-50e5f1f8-a3b3-4891-b01a-a09b5a1c0007",
+        "stack_images_on_mobile": true,
+        "mobile_content_alignment": "left",
+        "show_text_below": true
+      }
+    },
+    "lga_en_profile": {
+      "type": "image-with-text",
+      "blocks": {
+        "title": {
+          "type": "heading",
+          "settings": {
+            "heading": "Meet Cristiano Gregnanin",
+            "heading_size": "h1"
+          }
+        },
+        "message": {
+          "type": "text",
+          "settings": {
+            "text": "<p>I’m a certified mountain guide based in Agordo, in the Italian Dolomites. In summer, join me on a via ferrata or a classic rock climb on the Moiazza.<\/p><p>In winter, we can explore the Dolomites on touring skis or snowshoes, or climb frozen waterfalls. I’ll help you choose a route that fits your experience and the conditions.<\/p>",
+            "text_style": "body"
+          }
+        },
+        "about": {
+          "type": "button",
+          "settings": {
+            "button_label": "More about me",
+            "button_link": "shopify:\/\/pages\/chi-sono",
+            "button_style_secondary": true
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "message",
+        "about"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/IMG_20180911_144242.jpg",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "background-1",
+        "color_scheme": "scheme-50e5f1f8-a3b3-4891-b01a-a09b5a1c0007",
+        "padding_top": 48,
+        "padding_bottom": 12
+      }
+    },
+    "lga_en_trips": {
+      "type": "collection-list",
+      "blocks": {
+        "ferrata": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "ferrate"
+          }
+        },
+        "rock": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "arrampicata-classica-in-montagna"
+          }
+        },
+        "ski": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "sci-alpinismo"
+          }
+        }
+      },
+      "block_order": [
+        "ferrata",
+        "rock",
+        "ski"
+      ],
+      "settings": {
+        "title": "Choose your adventure",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "color_scheme": "scheme-50e5f1f8-a3b3-4891-b01a-a09b5a1c0007",
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 32
+      }
+    },
+    "lga_en_contact": {
+      "type": "rich-text",
+      "blocks": {
+        "title": {
+          "type": "heading",
+          "settings": {
+            "heading": "Where will you be staying?",
+            "heading_size": "h1"
+          }
+        },
+        "message": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Send me your dates, group size and experience. I’ll suggest a route and a quote.<\/p>"
+          }
+        },
+        "ask": {
+          "type": "button",
+          "settings": {
+            "button_label": "Ask about your trip",
+            "button_link": "shopify:\/\/pages\/contacts",
+            "button_style_secondary": false,
+            "button_label_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "message",
+        "ask"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-50e5f1f8-a3b3-4891-b01a-a09b5a1c0007",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
     }
   },
   "order": [
     "image_banner",
+    "lga_en_hero",
+    "lga_en_profile",
+    "lga_en_trips",
     "16389878767b5a99aa",
     "slideshow_zLjtci",
     "16475088591420f14e",
@@ -808,7 +984,7 @@
     "163898915634f6b1b0",
     "163898922773da41e0",
     "featured_products",
-    "16389893349c91de9a",
+    "lga_piccole_dolomiti",
     "16389892775c54b18e",
     "16389872838e8f493c",
     "0bb04ba8-567b-4973-8927-5dd8d9d6f148",
@@ -816,6 +992,7 @@
     "d1a870ca-28fd-4e08-a27f-ad378d145849",
     "1637868191e6ce6287",
     "e7319d71-c7dc-4bc7-9738-ca6825bddc8a",
+    "lga_en_contact",
     "1637183323473b969d",
     "rich_text"
   ]

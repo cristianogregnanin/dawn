@@ -257,3 +257,21 @@ Base 0f9776e3. Anteprima 212791886173 e live 120610914437. Evidenze e operazioni
 - layout/theme.liquid delega il tag description a snippets/lga-page-description.liquid. Mantiene page_description, salvo indice collezioni duplicato della home. Su catalogo generale e due policy usa testi IT/EN solo se manca la descrizione. Contatti, FAQ e indice blog usano Shopify.
 - templates/article.json porta la condivisione IT a Condividi, con traduzione EN Share registrata separatamente. snippets/share-button.liquid legge general.share.lga_label da locales/it.json ed en.default.json per i soli valori standard Share e Condividi nelle due lingue. Conserva testi personalizzati e altre lingue. Al prossimo merge Dawn preservare il pulsante e il fallback summary.
 - Shopify CLI 4.3.0 con --only e --nodelete. Riletti i sei file, JSON confrontati senza intestazioni generate. Theme Check invariato rispetto alla base (2 errori UnknownFilter, 37 avvisi). DOM a 1280 px su 252 URL, a 390 px su 50 incluse le 30 pagine articolo. Per il ripristino autorizzato confrontare le revisioni live con Git, ripristinare i file della base prima di togliere il nuovo snippet, ripristinare separatamente le traduzioni Admin e ricontrollare le due lingue.
+
+## SEO-012 · 28 dicembre 2026 · B locale
+
+Base e34580cf, sezioni originali uguali al tag e9ac9c0f e al tema 120610914437. Template e impostazioni confrontati in JSON con il tema live prima del lavoro. Nessuna pubblicazione. Registro Rails in docs/reports/seo-012-home/README.md.
+
+Quattro istanze in templates/index.json usano image-banner, image-with-text, collection-list e rich-text nativi. Le sezioni chiamano snippets/lga-home-visibility.liquid. Su index EN la chiave dopo __ identifica le sezioni lga_en_hero, lga_en_profile, lga_en_trips e lga_en_contact. Sono escluse nelle altre lingue. Le istanze image_banner e 1637184043c5d56bf1 sono escluse solo in inglese. Non rinominare o duplicare le istanze senza aggiornare lo snippet. Il banner carica assets/lga-home-en.css e priorità alta per la foto. Nessuno script aggiunto. Link e dati delle collezioni risolti da Shopify. CTA alla pagina contacts. Dopo aggiornamenti Dawn verificare gli agganci prima di schema, le chiavi e la precedenza dei CSS. Ripristino del solo intervento con revert e verifica del template corrente prima di eventuale rilascio.
+
+### SEO-012 · 28 dicembre · Anteprima Shopify B
+
+Copia non pubblicata 212814070109 del MAIN 120610914437. Il banner nativo accetta un solo blocco text. Il nome e la località sono il primo strong del titolo con stile dedicato nel CSS EN. Conservare il grassetto nell’editor. Sette file riletti dalla copia e verificati. Evidenze e limiti nel registro Rails SEO-012. Nessun aggiornamento del tema pubblico.
+
+### SEO-012 · Revisione anteprima EN 28 dicembre 2026
+
+Solo sulla home EN, featured-blog e multicolumn usano lga_home.blog e lga_home.reviews per gli ID 1637868191e6ce6287 e d1a870ca-28fd-4e08-a27f-ad378d145849. Mantenere tali ID e le chiavi dei locali. Stili in lga-home-en.css vincolati alle recensioni, contenuti originali. Profilo lga_en_profile con foto Punta Anna da Files e testo estate/inverno. Prove nel registro Rails SEO-012.
+
+### SEO-012 · Copertina e ritratto EN, 28 dicembre 2026
+
+Nella copia B il banner usa la foto Becco di Mezzodì 0 e il testo sui cinque giorni. Su mobile Dawn mette il testo sotto la foto. Il profilo torna a IMG_20180911_144242.jpg mantenendo il testo stagionale. La featured-collection piccole-dolomiti conserva impostazioni e ordine con ID lga_piccole_dolomiti per separarla dalla traduzione del precedente ID 16389893349c91de9a. Conservare il nome proprio anche nelle future traduzioni. Registro Rails SEO-012.

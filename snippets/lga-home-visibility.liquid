@@ -1,0 +1,14 @@
+{%- doc -%}
+  @param {string} section_id - Full section ID from the home template.
+{%- enddoc -%}
+{%- if request.page_type == 'index' -%}
+  {%- assign key = section_id | split: '__' | last -%}
+  {%- case key -%}
+    {%- when 'image_banner', '1637184043c5d56bf1' -%}
+      {%- if request.locale.iso_code == 'en' -%}hidden{%- endif -%}
+    {%- when 'lga_en_hero', 'lga_en_profile', 'lga_en_trips', 'lga_en_contact' -%}
+      {%- if request.locale.iso_code != 'en' -%}hidden
+      {%- elsif key == 'lga_en_hero' -%}hero
+      {%- endif -%}
+  {%- endcase -%}
+{%- endif -%}

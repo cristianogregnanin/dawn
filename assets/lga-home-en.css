@@ -1,0 +1,41 @@
+/* Native Dawn banner, scoped to the English homepage. */
+[id$="__lga_en_hero"] .banner::after {
+  background: linear-gradient(90deg, #0d1b2fe6, transparent 90%);
+  opacity: 1 !important;
+}
+[id$="__lga_en_hero"] .banner__box {
+  background: transparent;
+  color: white;
+  max-width: 62rem;
+}
+[id$="__lga_en_hero"] .banner__heading {
+  color: inherit;
+}
+[id$="__lga_en_hero"] .button,
+[id$="__lga_en_contact"] .button {
+  --color-button: 229, 119, 8;
+  --color-button-text: 22, 27, 38;
+}
+@media screen and (max-width: 749px) {
+  [id$="__lga_en_hero"] .banner::after {
+    background: linear-gradient(0deg, #091221f5, #09122144 97%);
+  }
+  [id$="__lga_en_hero"] .banner__media img {
+    object-position: 67% center;
+  }
+  #MainContent [id$="__lga_en_hero"] .banner__content {
+    min-height: 46rem;
+    align-items: flex-end;
+    padding: 0;
+  }
+  [id$="__lga_en_hero"] .banner__box {
+    padding: 3rem 2rem;
+  }
+}
+[id$="__lga_en_hero"] .banner__heading {
+  text-wrap: balance;
+  line-height: 1.12;
+}
+[id$="__lga_en_hero"] .banner__text.caption-with-letter-spacing {
+  text-shadow: 0 1px 3px #101726;
+}

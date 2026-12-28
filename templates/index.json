@@ -797,10 +797,194 @@
         "padding_top": 40,
         "padding_bottom": 52
       }
+    },
+    "lga_en_hero": {
+      "type": "image-banner",
+      "blocks": {
+        "guide": {
+          "type": "text",
+          "settings": {
+            "text": "Cristiano Gregnanin · Agordo, Italy",
+            "text_style": "caption-with-letter-spacing"
+          }
+        },
+        "title": {
+          "type": "heading",
+          "settings": {
+            "heading": "Your private guide in the Dolomites",
+            "heading_size": "h0"
+          }
+        },
+        "message": {
+          "type": "text",
+          "settings": {
+            "text": "Tell me where you’re staying and what you’d love to climb. I’ll plan a day in the mountains around you.",
+            "text_style": "body"
+          }
+        },
+        "ask": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Plan a trip with Cristiano",
+            "button_link_1": "shopify:\/\/pages\/contacts",
+            "button_style_secondary_1": false,
+            "button_label_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "guide",
+        "title",
+        "message",
+        "ask"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/WhatsApp_Image_2022-08-05_at_17.18.19.jpg",
+        "image_overlay_opacity": 30,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-left",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
+        "color_scheme": "scheme-50e5f1f8-a3b3-4891-b01a-a09b5a1c0007",
+        "stack_images_on_mobile": true,
+        "mobile_content_alignment": "left",
+        "show_text_below": false
+      }
+    },
+    "lga_en_profile": {
+      "type": "image-with-text",
+      "blocks": {
+        "title": {
+          "type": "heading",
+          "settings": {
+            "heading": "Meet Cristiano Gregnanin",
+            "heading_size": "h1"
+          }
+        },
+        "message": {
+          "type": "text",
+          "settings": {
+            "text": "<p>I’m a certified mountain guide based in Agordo. From a first via ferrata to a classic climb on the Moiazza, I’ll help you choose a route that suits your experience.<\/p>",
+            "text_style": "body"
+          }
+        },
+        "about": {
+          "type": "button",
+          "settings": {
+            "button_label": "More about me",
+            "button_link": "shopify:\/\/pages\/chi-sono",
+            "button_style_secondary": true
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "message",
+        "about"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/IMG_20180911_144242.jpg",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "background-1",
+        "color_scheme": "scheme-50e5f1f8-a3b3-4891-b01a-a09b5a1c0007",
+        "padding_top": 48,
+        "padding_bottom": 12
+      }
+    },
+    "lga_en_trips": {
+      "type": "collection-list",
+      "blocks": {
+        "ferrata": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "ferrate"
+          }
+        },
+        "rock": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "arrampicata-classica-in-montagna"
+          }
+        },
+        "ski": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "sci-alpinismo"
+          }
+        }
+      },
+      "block_order": [
+        "ferrata",
+        "rock",
+        "ski"
+      ],
+      "settings": {
+        "title": "Choose your adventure",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "color_scheme": "scheme-50e5f1f8-a3b3-4891-b01a-a09b5a1c0007",
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 32
+      }
+    },
+    "lga_en_contact": {
+      "type": "rich-text",
+      "blocks": {
+        "title": {
+          "type": "heading",
+          "settings": {
+            "heading": "Where will you be staying?",
+            "heading_size": "h1"
+          }
+        },
+        "message": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Send me your dates, group size and experience. I’ll suggest a route and a quote.<\/p>"
+          }
+        },
+        "ask": {
+          "type": "button",
+          "settings": {
+            "button_label": "Ask about your trip",
+            "button_link": "shopify:\/\/pages\/contacts",
+            "button_style_secondary": false,
+            "button_label_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "message",
+        "ask"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-50e5f1f8-a3b3-4891-b01a-a09b5a1c0007",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
     }
   },
   "order": [
     "image_banner",
+    "lga_en_hero",
+    "lga_en_profile",
+    "lga_en_trips",
     "16389878767b5a99aa",
     "slideshow_zLjtci",
     "16475088591420f14e",
@@ -816,6 +1000,7 @@
     "d1a870ca-28fd-4e08-a27f-ad378d145849",
     "1637868191e6ce6287",
     "e7319d71-c7dc-4bc7-9738-ca6825bddc8a",
+    "lga_en_contact",
     "1637183323473b969d",
     "rich_text"
   ]

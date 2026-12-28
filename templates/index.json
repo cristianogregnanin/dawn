@@ -388,7 +388,7 @@
         "padding_bottom": 36
       }
     },
-    "16389893349c91de9a": {
+    "lga_piccole_dolomiti": {
       "type": "featured-collection",
       "settings": {
         "collection": "piccole-dolomiti",
@@ -811,7 +811,7 @@
         "message": {
           "type": "text",
           "settings": {
-            "text": "Tell me where you’re staying and what you’d love to climb. I’ll plan a day in the mountains around you.",
+            "text": "Join me for five days of multi-pitch climbing in the Dolomites. We’ll choose routes together to suit your experience and the conditions.",
             "text_style": "body"
           }
         },
@@ -831,7 +831,7 @@
         "ask"
       ],
       "settings": {
-        "image": "shopify:\/\/shop_images\/WhatsApp_Image_2022-08-05_at_17.18.19.jpg",
+        "image": "shopify:\/\/shop_images\/arrampicata-becco-di-mezzodi-cortina-Cristiano-Gregnanin-Guida-Alpina-Certificata-Dolomiti-0.jpg",
         "image_overlay_opacity": 30,
         "image_height": "medium",
         "image_behavior": "none",
@@ -841,7 +841,7 @@
         "color_scheme": "scheme-50e5f1f8-a3b3-4891-b01a-a09b5a1c0007",
         "stack_images_on_mobile": true,
         "mobile_content_alignment": "left",
-        "show_text_below": false
+        "show_text_below": true
       }
     },
     "lga_en_profile": {
@@ -876,7 +876,7 @@
         "about"
       ],
       "settings": {
-        "image": "shopify:\/\/shop_images\/Ferrata_punta_Anna_Tofane_-_Cristiano_Gregnanin_Guida_Alpina_Certificata_Dolomiti_18.jpg",
+        "image": "shopify:\/\/shop_images\/IMG_20180911_144242.jpg",
         "height": "medium",
         "desktop_image_width": "medium",
         "layout": "image_first",
@@ -984,7 +984,7 @@
     "163898915634f6b1b0",
     "163898922773da41e0",
     "featured_products",
-    "16389893349c91de9a",
+    "lga_piccole_dolomiti",
     "16389892775c54b18e",
     "16389872838e8f493c",
     "0bb04ba8-567b-4973-8927-5dd8d9d6f148",

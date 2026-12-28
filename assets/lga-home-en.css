@@ -1,12 +1,16 @@
 /* Native Dawn banner, scoped to the English homepage. */
+@media screen and (min-width: 750px) {
+  #MainContent [id$="__lga_en_hero"] .banner { min-height: clamp(56rem, 55vw, 90rem); }
+}
+[id$="__lga_en_hero"] .banner__media img { object-position: center 3%; }
 [id$="__lga_en_hero"] .banner::after {
-  background: linear-gradient(90deg, #0d1b2fe6, transparent 90%);
+  background: linear-gradient(90deg, #0d1b2fed, #0d1b2fa8 35%, transparent 58%);
   opacity: 1 !important;
 }
-[id$="__lga_en_hero"] .banner__box {
+#MainContent [id$="__lga_en_hero"] .banner__box {
   background: transparent;
   color: white;
-  max-width: 62rem;
+  max-width: min(46vw, 58rem);
 }
 [id$="__lga_en_hero"] .banner__heading {
   color: inherit;
@@ -18,18 +22,20 @@
 }
 @media screen and (max-width: 749px) {
   [id$="__lga_en_hero"] .banner::after {
-    background: linear-gradient(0deg, #091221f5, #09122144 97%);
+    display: none;
   }
   [id$="__lga_en_hero"] .banner__media img {
-    object-position: 67% center;
+    object-position: center 22%;
   }
   #MainContent [id$="__lga_en_hero"] .banner__content {
-    min-height: 46rem;
+    min-height: 0;
+    background: #222c3a;
     align-items: flex-end;
     padding: 0;
   }
-  [id$="__lga_en_hero"] .banner__box {
-    padding: 3rem 2rem;
+  #MainContent [id$="__lga_en_hero"] .banner__box {
+    max-width: 100%;
+    padding: 2rem;
   }
 }
 [id$="__lga_en_hero"] .banner__heading {

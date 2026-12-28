@@ -271,3 +271,7 @@ Copia non pubblicata 212814070109 del MAIN 120610914437. Il banner nativo accett
 ### SEO-012 · Revisione anteprima EN 28 dicembre 2026
 
 Solo sulla home EN, featured-blog e multicolumn usano lga_home.blog e lga_home.reviews per gli ID 1637868191e6ce6287 e d1a870ca-28fd-4e08-a27f-ad378d145849. Mantenere tali ID e le chiavi dei locali. Stili in lga-home-en.css vincolati alle recensioni, contenuti originali. Profilo lga_en_profile con foto Punta Anna da Files e testo estate/inverno. Prove nel registro Rails SEO-012.
+
+### SEO-012 · Copertina e ritratto EN, 28 dicembre 2026
+
+Nella copia B il banner usa la foto Becco di Mezzodì 0 e il testo sui cinque giorni. Su mobile Dawn mette il testo sotto la foto. Il profilo torna a IMG_20180911_144242.jpg mantenendo il testo stagionale. La featured-collection piccole-dolomiti conserva impostazioni e ordine con ID lga_piccole_dolomiti per separarla dalla traduzione del precedente ID 16389893349c91de9a. Conservare il nome proprio anche nelle future traduzioni. Registro Rails SEO-012.

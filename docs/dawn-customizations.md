@@ -267,3 +267,7 @@ Quattro istanze in templates/index.json usano image-banner, image-with-text, col
 ### SEO-012 · 28 dicembre · Anteprima Shopify B
 
 Copia non pubblicata 212814070109 del MAIN 120610914437. Il banner nativo accetta un solo blocco text. Il nome e la località sono il primo strong del titolo con stile dedicato nel CSS EN. Conservare il grassetto nell’editor. Sette file riletti dalla copia e verificati. Evidenze e limiti nel registro Rails SEO-012. Nessun aggiornamento del tema pubblico.
+
+### SEO-012 · Revisione anteprima EN 28 dicembre 2026
+
+Solo sulla home EN, featured-blog e multicolumn usano lga_home.blog e lga_home.reviews per gli ID 1637868191e6ce6287 e d1a870ca-28fd-4e08-a27f-ad378d145849. Mantenere tali ID e le chiavi dei locali. Stili in lga-home-en.css vincolati alle recensioni, contenuti originali. Profilo lga_en_profile con foto Punta Anna da Files e testo estate/inverno. Prove nel registro Rails SEO-012.

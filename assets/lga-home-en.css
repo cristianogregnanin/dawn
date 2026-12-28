@@ -45,3 +45,58 @@
   margin-bottom: 1.6rem;
   text-shadow: 0 1px 3px #101726;
 }
+
+/* English homepage reviews. Keep the four native editor blocks and their copy. */
+html[lang="en"] #MainContent [id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] > .multicolumn {
+  background: #2e3340;
+  padding-block: 1.5rem;
+}
+[id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn__title {
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+[id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+}
+[id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-list__item {
+  width: 100%;
+  max-width: none;
+  background: #fff;
+  border-radius: .6rem;
+  text-align: left;
+}
+#MainContent [id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-card__info {
+  color: #2e3340;
+  padding: 2.6rem 3rem;
+  line-height: 1.55;
+  letter-spacing: .025em;
+}
+#MainContent [id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-card__info h3 {
+  color: #2e3340 !important;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+[id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-card__info h3::before {
+  content: "";
+  width: 2.8rem;
+  height: .3rem;
+  background: #e57708;
+}
+[id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .button {
+  --color-button: 229, 119, 8;
+  --color-button-text: 22, 27, 38;
+}
+@media screen and (max-width: 749px) {
+  [id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-list {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0 1.5rem;
+  }
+  #MainContent [id$="__d1a870ca-28fd-4e08-a27f-ad378d145849"] .multicolumn-card__info {
+    padding: 2rem;
+  }
+}

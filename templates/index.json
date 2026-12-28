@@ -857,7 +857,7 @@
         "message": {
           "type": "text",
           "settings": {
-            "text": "<p>I’m a certified mountain guide based in Agordo. From a first via ferrata to a classic climb on the Moiazza, I’ll help you choose a route that suits your experience.<\/p>",
+            "text": "<p>I’m a certified mountain guide based in Agordo, in the Italian Dolomites. In summer, join me on a via ferrata or a classic rock climb on the Moiazza.<\/p><p>In winter, we can explore the Dolomites on touring skis or snowshoes, or climb frozen waterfalls. I’ll help you choose a route that fits your experience and the conditions.<\/p>",
             "text_style": "body"
           }
         },
@@ -876,7 +876,7 @@
         "about"
       ],
       "settings": {
-        "image": "shopify:\/\/shop_images\/IMG_20180911_144242.jpg",
+        "image": "shopify:\/\/shop_images\/Ferrata_punta_Anna_Tofane_-_Cristiano_Gregnanin_Guida_Alpina_Certificata_Dolomiti_18.jpg",
         "height": "medium",
         "desktop_image_width": "medium",
         "layout": "image_first",

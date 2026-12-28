@@ -35,7 +35,11 @@
             data-cascade
           {% endif %}
         >
-          {{ section.settings.heading }}
+          {%- if request.page_type == 'index' and request.locale.iso_code == 'en' and section.id contains '1637868191e6ce6287' -%}
+            {{ 'lga_home.blog' | t }}
+          {%- else -%}
+            {{ section.settings.heading }}
+          {%- endif -%}
         </h2>
 
         {%- if section.settings.blog != blank

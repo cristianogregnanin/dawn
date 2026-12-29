@@ -5,6 +5,14 @@
 - Esegui `npx shopify theme check`. Verifica le modifiche visibili sul tema di sviluppo con `npx shopify theme dev`, sulle pagine interessate in italiano e inglese.
 - Per ogni pubblicazione autorizzata, verifica negozio e ID del tema di destinazione prima di procedere.
 
+## Prima di ogni intervento · Non reinventare la ruota
+
+1. Prima di proporre, progettare o modificare qualsiasi soluzione, consulta la documentazione ufficiale aggiornata dei sistemi coinvolti, la documentazione del tema Dawn e il codice upstream della versione installata, il README e l’inventario delle personalizzazioni pertinenti. Verifica piano unico e registro. Distingui ciò che è documentato da ciò che è disponibile nel piano, nella versione e nel negozio effettivi.
+2. Verifica in sola lettura dati e funzioni già disponibili per impostazione predefinita. Confronta configurazione, tema pubblicato, codice locale e risultato visibile. Cerca anche funzioni disattivate, nascoste dal CSS o alterate da personalizzazioni. Controlla proprietà e copertura dei dati, lingue, varianti e processi che li aggiornano.
+3. Usa in ordine le funzioni native e la configurazione documentata, i componenti e le integrazioni già presenti, poi le alternative pronte e documentate compatibili con i requisiti. Per esempio verifica Search & Discovery e i filtri di Dawn prima di creare filtri, price e card-product prima di implementare prezzi, metafield e metaobject prima di introdurre nuovi campi. Non duplicare dati, calcoli, componenti o sincronizzazioni. Nessuna installazione o spesa implicita.
+4. Scrivi codice personalizzato soltanto se nessuna alternativa pronta e documentata soddisfa il requisito verificato. Riducilo al minimo indispensabile per la sola lacuna, isolalo, rendilo riutilizzabile e preserva la compatibilità con upstream. Una verifica incompleta non dimostra l’assenza di alternative. Se mancano prove, documenta il limite prima di sviluppare.
+5. Nel report d’origine registra fonti ufficiali e versione, prove, alternative esaminate e motivo concreto degli scarti, scelta, eventuale lacuna residua e prova di accettazione. Se basta configurare, evita lo sviluppo. Mantieni separati studio, autorizzazione alle modifiche e rilascio.
+
 ## Compatibilità con Dawn upstream
 
 - Consulta [l’inventario delle personalizzazioni](docs/dawn-customizations.md) prima di intervenire. Per gli audit confronta il tag Dawn incorporato, il lavoro locale inclusi i file non tracciati e una lettura aggiornata del tema MAIN. Mantieni le copie di confronto fuori dal progetto.

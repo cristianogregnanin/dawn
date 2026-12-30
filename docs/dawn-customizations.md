@@ -283,3 +283,9 @@ Il messaggio del banner lga_en_hero in templates/index.json presenta le attivit�
 ### SEO-015 · Contatti IT/EN, 28 dicembre 2026
 
 Solo page.contact.json usa my-socials-links. Stili confinati alla sezione personalizzata, qualifica lga_contact.qualification nei due locali, H1 col nome e recapiti tel/mailto. Banner nativo a due colonne anche su mobile con altezza limitata da custom_css. Mantenere privo di blocchi il banner fotografico. Social da impostazioni esistenti, WhatsApp invariato. Modulo indipendente. Base 8828446c, prove nel registro Rails SEO-015.
+
+## 30 dicembre 2026 · Filtri Ferrate · SEO-016
+
+In sections/main-collection-product-grid.liquid la variabile lga_enable_filtering conserva l'impostazione della sezione e abilita i filtri per la collezione con handle ferrate. Usa il modulo nativo facets e lascia l'impostazione originale per le altre collezioni. La condizione va riconciliata al prossimo aggiornamento della griglia upstream. Un template alternativo tramite view funziona al primo rendering, mentre facets.js ricostruisce le richieste della sezione senza view.
+
+Rilasciato sul tema 120610914437 dopo test nella bozza 212814070109. Rilettura del file identica al rilascio, zero nuovi rilievi Theme Check. Test live IT e EN a 390 e 1280 px e regressione Ciaspolate. Registro Rails SEO-016 per conteggi, eccezione Trincee e ripristino.

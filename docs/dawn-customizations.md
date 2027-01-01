@@ -289,3 +289,7 @@ Solo page.contact.json usa my-socials-links. Stili confinati alla sezione person
 In sections/main-collection-product-grid.liquid la variabile lga_enable_filtering conserva l'impostazione della sezione e abilita i filtri per la collezione con handle ferrate. Usa il modulo nativo facets e lascia l'impostazione originale per le altre collezioni. La condizione va riconciliata al prossimo aggiornamento della griglia upstream. Un template alternativo tramite view funziona al primo rendering, mentre facets.js ricostruisce le richieste della sezione senza view.
 
 Rilasciato sul tema 120610914437 dopo test nella bozza 212814070109. Rilettura del file identica al rilascio, zero nuovi rilievi Theme Check. Test live IT e EN a 390 e 1280 px e regressione Ciaspolate. Registro Rails SEO-016 per conteggi, eccezione Trincee e ripristino.
+
+## 1° gennaio 2027 · Template viaggio su misura · SEO-019
+
+Il template templates/page.lga-trip.json riusa main-page con titolo visibile e il solo corpo della pagina. L'opzione show_page_title nella sezione ha default false e conserva il comportamento dei template preesistenti. Caricato nella bozza 212814070109. Theme Check confrontato prima e dopo, 60 rilievi identici. Collaudo Playwright con view=lga-trip sulla risorsa Contatti e controllo del modulo esistente senza view, a 390 e 1280 px in IT ed EN. Riferimento al registro SEO-019 nel backend per la pagina nascosta e il rilascio.

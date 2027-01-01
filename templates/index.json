@@ -819,7 +819,7 @@
           "type": "buttons",
           "settings": {
             "button_label_1": "Plan a trip with Cristiano",
-            "button_link_1": "shopify:\/\/pages\/contacts",
+            "button_link_1": "shopify://pages/plan-your-dolomites-trip",
             "button_style_secondary_1": false,
             "button_label_2": ""
           }

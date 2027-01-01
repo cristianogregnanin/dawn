@@ -293,3 +293,5 @@ Rilasciato sul tema 120610914437 dopo test nella bozza 212814070109. Rilettura d
 ## 1° gennaio 2027 · Template viaggio su misura · SEO-019
 
 Il template templates/page.lga-trip.json riusa main-page con titolo visibile e il solo corpo della pagina. L'opzione show_page_title nella sezione ha default false e conserva il comportamento dei template preesistenti. Caricato nella bozza 212814070109. Theme Check confrontato prima e dopo, 60 rilievi identici. Collaudo Playwright con view=lga-trip sulla risorsa Contatti e controllo del modulo esistente senza view, a 390 e 1280 px in IT ed EN. Riferimento al registro SEO-019 nel backend per la pagina nascosta e il rilascio.
+
+SEO-019 pubblicato il 1° gennaio 2027 sul tema 120610914437. Il pulsante della home EN in templates/index.json, blocco lga_en_hero.blocks.ask, punta alla pagina Shopify plan-your-dolomites-trip. La pagina usa il template lga-trip in entrambe le lingue. Link provato nella bozza prima del rilascio, rilettura 3/3 dopo il rilascio. Verifiche e ripristino nel registro SEO-019 del backend.
